@@ -1,0 +1,7 @@
+variant,reading,benchmark,X_min,r_c_at_min,X_at_100nm,verdict,pre_registered
+D1 entropy,R1 local,B1 Earth heat flow,76425.72685505518,0.001,125967.60193041744,excluded,True
+D1 entropy,R2 whole body,B4 LISA Pathfinder,0.013388651170661707,0.001,0.022067651175234782,survives,True
+D2 atoms,R1 local,B1 Earth heat flow,53518.43735755892,0.001,93708.00289548172,excluded,True
+D2 atoms,R1 local,B2 cryogenic bulk (m_a = 200 u),3303.261942632046,0.001,5783.840017910739,excluded,True
+D3 config. bits,R1 local,B3 Antarctic ice,240.75263168216122,0.001,513.4151054443873,excluded,True
+D2 atoms,R2 whole body,B4 LISA Pathfinder (post hoc),0.005113982508711659,0.001,0.008954317640705744,survives,False

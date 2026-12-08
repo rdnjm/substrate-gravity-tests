@@ -1,0 +1,36 @@
+# Rerun of entanglement_equilibrium_v1d.py (code unchanged) on 3 Dec 2026, review machine (Windows, conda numpy).
+# The committed figure figures/entanglement_equilibrium_v1d.png was NOT replaced. The N = 400, l = 64 outside point
+# differs from the figure (-4.3e-4 here vs ~+7e-4 there): K'_geo ~ 7e-6 at that point, so the ratio is round-off.
+# The D6 line printed below uses the script's unregistered tolerance; see v1d_D6_as_registered.txt.
+ED ring N=8: E0=-10.2516617910  S(3 sites)=0.6218405720
+   sector sign +1: E=-10.0546789843  S=0.7325763099
+   sector sign -1: E=-10.2516617910  S=0.6218405720
+   -> using sector sign -1 (matches ED to 1e-9)
+
+ring central charge c = 0.5000
+
+N=400 inside  l=  8: S'=-6.78397e-02  Kgeo'=-6.78127e-02  mismatch +0.00040
+N=400 inside  l= 12: S'=-6.75443e-02  Kgeo'=-6.75327e-02  mismatch +0.00017
+N=400 inside  l= 16: S'=-6.73254e-02  Kgeo'=-6.73190e-02  mismatch +0.00010
+N=400 inside  l= 24: S'=-6.68532e-02  Kgeo'=-6.68505e-02  mismatch +0.00004
+N=400 inside  l= 32: S'=-6.62603e-02  Kgeo'=-6.62589e-02  mismatch +0.00002
+N=400 inside  l= 48: S'=-6.46768e-02  Kgeo'=-6.46763e-02  mismatch +0.00001
+N=400 inside  l= 64: S'=-6.25993e-02  Kgeo'=-6.25991e-02  mismatch +0.00000
+N=400 inside  l= 96: S'=-5.71985e-02  Kgeo'=-5.71985e-02  mismatch -0.00000
+N=400 outside l=  8: S'=+2.05476e-03  Kgeo'=+2.05390e-03  mismatch +0.00042
+N=400 outside l= 12: S'=+1.57872e-03  Kgeo'=+1.57844e-03  mismatch +0.00018
+N=400 outside l= 16: S'=+1.35748e-03  Kgeo'=+1.35735e-03  mismatch +0.00010
+N=400 outside l= 24: S'=+1.12661e-03  Kgeo'=+1.12656e-03  mismatch +0.00004
+N=400 outside l= 32: S'=+9.67370e-04  Kgeo'=+9.67350e-04  mismatch +0.00002
+N=400 outside l= 48: S'=+6.00509e-04  Kgeo'=+6.00503e-04  mismatch +0.00001
+N=400 outside l= 64: S'=+7.25238e-06  Kgeo'=+7.25549e-06  mismatch -0.00043
+N=400 outside l= 96: S'=-2.36191e-03  Kgeo'=-2.36190e-03  mismatch +0.00001
+
+N=800 inside  l= 32: mismatch +0.00002   (N=400: +0.00002)
+N=800 inside  l= 96: mismatch +0.00000   (N=400: -0.00000)
+N=800 outside l= 32: mismatch +0.00002   (N=400: +0.00002)
+N=800 outside l= 96: mismatch -0.00001   (N=400: +0.00001)
+
+D6 rule: worst mismatch 0.00043 (< 0.01: True);  grows with N: False
+D6 verdict: PASS
+saved entanglement_equilibrium_v1d.png

@@ -1,0 +1,7 @@
+thresholds: two-sided chi2_1 95 % = 3.8415 (pre-registered 3.84); one-sided boundary 95 % = 2.7055
+linear interpolation (pre-registered method): alpha(3.84) = 0.00174; alpha(2.71) = 0.00131
+quadratic through origin (alpha <= 0.002): alpha(3.84) = 0.00177; alpha(2.71) = 0.00135
+local power-law index of lambda(alpha) over alpha = 0.0005-0.002: 1.27 (2 for a regular likelihood)
+lambda at the supernova 2-sigma lower edge alpha = 0.0051 (linear interpolation): 11.3
+seed bootstrap (200), alpha(3.84): 16/50/84 % = 0.00170 / 0.00175 / 0.00179
+seed bootstrap (200), alpha(2.71): 16/50/84 % = 0.00128 / 0.00131 / 0.00133

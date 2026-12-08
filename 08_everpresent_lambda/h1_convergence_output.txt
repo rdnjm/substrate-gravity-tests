@@ -1,0 +1,5 @@
+POST HOC convergence check (not pre-registered)
+alpha=0.005: 100k (pre-reg)  survivors   67600  Delta1 =  28.91  ESS   2.0  min chi2 17.90  n(chi2<=LCDM+4=14.3) = 0  n(chi2<=LCDM) = 0
+alpha=0.005: 1M (post hoc)   survivors  675128  Delta1 =  30.84  ESS   3.3  min chi2 15.61  n(chi2<=LCDM+4=14.3) = 0  n(chi2<=LCDM) = 0
+alpha=0.007: 100k (pre-reg)  survivors   45939  Delta1 =  26.86  ESS   2.2  min chi2 16.57  n(chi2<=LCDM+4=14.3) = 0  n(chi2<=LCDM) = 0
+alpha=0.007: 1M (post hoc)   survivors  459128  Delta1 =  27.32  ESS   4.3  min chi2 13.14  n(chi2<=LCDM+4=14.3) = 1  n(chi2<=LCDM) = 0

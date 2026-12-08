@@ -1,0 +1,24 @@
+                  experiment material  FOM_m2_s3  contested  upper_rN_1fm  rN_phys_fm  upper_rN_phys
+                Asenbaum '17       Rb   2.41e-11       True      5.41e-36    5.29e+00       7.99e-34
+              Biedermann '15       Cs   1.70e-07       True      3.82e-32    6.12e+00       8.76e-30
+Armano '18 (LISA Pathfinder)       Au   1.78e-05       True      4.00e-30    6.98e+00       1.36e-27
+                Hamilton '15       Cs   6.93e+00       True      1.56e-24    6.12e+00       3.57e-22
+                  Gisler '22    Si3N4   2.98e-01      False      6.69e-26    3.26e+00       2.32e-24
+                    Seis '22    Si3N4   8.46e-01      False      1.90e-25    3.26e+00       6.58e-24
+         Martynov '16 (LIGO)     SiO2   1.85e+00      False      4.15e-25    3.26e+00       1.44e-23
+                Fogliano '21      SiC   3.01e+00      False      6.76e-25    3.26e+00       2.34e-23
+                   Fuchs '24 Nd2Fe14B   5.92e+00      False      1.33e-24    4.79e+00       1.46e-22
+                   Mamin '01       Si   2.11e+01      False      4.74e-24    3.65e+00       2.30e-22
+              Cavendish 1798       Pb   1.00e+14      False      2.24e-11    7.10e+00       8.04e-09
+
+Units: FOM r_N^3 / G^2 is in kg^2 s m^-1; Planck value hbar/G = m_P^2/c = 1.58e-24 kg^2 s m^-1
+Best direct measurement: Gisler '22: l_P^2 D2 <= 6.7e-26 (r_N = 1 fm), 2.3e-24 (r_N = 1.2 fm A^1/3 = 3.3 fm). Janse et al. quote 1e-24.
+   Planck value / bound: 23.6 (1 fm: excluded), 0.68 (physical r_N: allowed), 1.58 (quoted 1e-24: excluded)
+Contested atom-interferometer point (Asenbaum '17): 5.4e-36 (1 fm) to 8.0e-34 (physical r_N); Planck value excluded by 2e+09 to 3e+11
+Cavendish row (Oppenheim et al.'s original bound): 2.2e-11 (1 fm); Oppenheim et al. quote 1e-9
+
+Lower bound M^2/(R lambda):
+   Oppenheim et al. F18 inputs (M = 1e-24 kg, R = 1 nm, 10/s): 1.0e-40
+   Fein et al. 2019 as cited by Janse (25 kDa, R = 1 nm, 133 Hz): 1.3e-38
+   Fein et al. 2019, R = 2 nm (molecule size): 6.5e-39
+   Janse et al. Eq. 5 quote 1e-35. Their Fig. 1 draws the non-local lower-bound band up to FOM ~ 5e-12 (read by eye); FOM -> l_P^2 D2 at r_N = 1 fm gives 1e-36, at 3.3 fm 4e-35.

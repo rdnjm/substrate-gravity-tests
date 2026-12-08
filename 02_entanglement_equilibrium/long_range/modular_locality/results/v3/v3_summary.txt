@@ -1,0 +1,8 @@
+lam 0.25 alpha 3.25: validated=True; l=16 phi=0.152 [local reweighting] hs_phi=0.177; l=32 phi=0.143 [local reweighting] hs_phi=0.441; l=64 phi=0.139 [local reweighting] hs_phi=0.188; range fixed lattice range
+lam 0.25 alpha 3.5: validated=True; l=16 phi=0.177 [local reweighting] hs_phi=0.143; l=32 phi=0.170 [local reweighting] hs_phi=0.457; l=64 phi=0.167 [local reweighting] hs_phi=0.196; range fixed lattice range
+lam 0.25 alpha 3.75: validated=True; l=16 phi=0.201 [mixed] hs_phi=0.234; l=32 phi=0.195 [local reweighting] hs_phi=0.478; l=64 phi=0.194 [local reweighting] hs_phi=0.206; range fixed lattice range
+lam 1.0 alpha 3.25: validated=True; l=16 phi=0.194 [local reweighting] hs_phi=0.195; l=32 phi=0.187 [local reweighting] hs_phi=0.595; l=64 phi=0.184 [local reweighting] hs_phi=0.219; range fixed lattice range
+lam 1.0 alpha 3.5: validated=True; l=16 phi=0.213 [mixed] hs_phi=0.211; l=32 phi=0.208 [mixed] hs_phi=0.581; l=64 phi=0.207 [mixed] hs_phi=0.218; range fixed lattice range
+lam 1.0 alpha 3.75: validated=True; l=16 phi=0.231 [mixed] hs_phi=0.232; l=32 phi=0.228 [mixed] hs_phi=0.580; l=64 phi=0.228 [mixed] hs_phi=0.221; range fixed lattice range
+lam 0.5 alpha 3.0: validated=True; l=16 phi=0.143 [local reweighting] hs_phi=0.200; l=32 phi=0.134 [local reweighting] hs_phi=0.508; l=64 phi=0.129 [local reweighting] hs_phi=0.197; range fixed lattice range
+lam 0.5 alpha 3.9: validated=True; l=16 phi=0.223 [mixed] hs_phi=0.250; l=32 phi=0.220 [mixed] hs_phi=0.520; l=64 phi=0.219 [mixed] hs_phi=0.215; range fixed lattice range

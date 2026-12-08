@@ -1,0 +1,34 @@
+Noise model: white, non-dissipative localisation noise (CSL-type Gaussian kernel)
+
+Per-experiment information measures and ceilings (order of magnitude, r_c << grating period)
+
+C70, no heating (Hackermüller 2004)
+   S =      174 k_B   N = 70   tau = 4.0 ms   delta = 0.2   d = 991 nm
+   D1 Lambda_S < 3.20e-01 /s per k_B    D2 Lambda_N < 7.97e-01 /s per atom    linear-in-mass toy (not CSL) < 6.64e-02 /s per u
+   [tau 4 ms, 900 K source, d = 991 nm (paper); delta ASSUMED 0.2]
+
+Oligoporphyrin ~28 kDa (Fein 2019, LUMI)
+   S =     4092 k_B   N = 1948   tau = 7.0 ms   delta = 0.1   d = 266 nm
+   D1 Lambda_S < 3.68e-03 /s per k_B    D2 Lambda_N < 7.73e-03 /s per atom    linear-in-mass toy (not CSL) < 5.34e-04 /s per u
+   D3 Lambda_c < 2.55e-02 /s per bit
+   [tau >7 ms, up to 2000 atoms, >90% of expected visibility (paper); T ASSUMED 500 K; d = 266 nm ASSUMED (LUMI); conf bits ASSUMED ~370 rotatable bonds x log2(3)]
+
+Na cluster ~170 kDa (Pedalino 2026)
+   S =    16492 k_B   N = 7390   tau = 12.3 ms   delta = 0.22   d = 133 nm
+   D1 Lambda_S < 1.22e-03 /s per k_B    D2 Lambda_N < 2.73e-03 /s per atom    linear-in-mass toy (not CSL) < 1.19e-04 /s per u
+   [L = 0.983 m, v ~ 160 m/s, d = 133 nm, global factor 0.78, 77-80 K aggregation gas (paper); internal T = gas T ASSUMED (lower entropy -> weaker, i.e. conservative, D1 bound)]
+
+Time-dilation decoherence, C70 at 900 K, 1 um VERTICAL separation: tau_dec = 8.5e+06 s (visibility loss in 4 ms ~ 2e-19); zero for the horizontal separations used here.
+
+Temperature dependence, C70 heated (what a heating series must separate):
+   T =  900 K: entropy x1.00   thermal-emission ln(V/V0) = -9.4e-08 (C70-like sigma)  / -2.5e-06 (flat sigma)
+   T = 1200 K: entropy x1.29   thermal-emission ln(V/V0) = -4.9e-05 (C70-like sigma)  / -6.5e-04 (flat sigma)
+   T = 1500 K: entropy x1.53   thermal-emission ln(V/V0) = -2.5e-03 (C70-like sigma)  / -1.8e-02 (flat sigma)
+   T = 1700 K: entropy x1.67   thermal-emission ln(V/V0) = -1.8e-02 (C70-like sigma)  / -9.0e-02 (flat sigma)
+   T = 1900 K: entropy x1.79   thermal-emission ln(V/V0) = -8.7e-02 (C70-like sigma)  / -3.2e-01 (flat sigma)
+
+D2 consistency check against bulk heating (white, non-dissipative noise):
+   B1 Earth heat flow: X_min = 5.4e+04 -> excluded
+   B2 cryogenic bulk (m_a = 200 u): X_min = 3.3e+03 -> excluded
+
+saved information_noise_bounds.png

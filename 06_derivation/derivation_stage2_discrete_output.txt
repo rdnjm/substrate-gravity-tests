@@ -1,0 +1,39 @@
+Benchmarks
+  B1 Q = M = 1e-24 kg, lambda = 10/s: x >= 1.0e-25 kg s (F14: 1e-25)  PASS
+  B3 eps -> 0 gives zero  PASS
+  B4 lambda_I * sigma_a,I^2 constant over x_I = 1e-60..1e-30: relative spread 3.6e-16  PASS
+
+Planck value x = hbar/c^2 = 1.17e-51 kg s
+B5: Planck convention for the mass field against the discrete window
+   upper Janse Eq. 4 (1e-16): Planck/upper = 1.2e-35; lower bound 1e-25: Planck/lower = 1.2e-26  ->  FAIL (below the decoherence lower bound)
+   upper Oppenheim F14 (1e-1): Planck/upper = 1.2e-50; lower bound 1e-25: Planck/lower = 1.2e-26  ->  FAIL (below the decoherence lower bound)
+   i.e. Planck-normalised discrete CQ gravity would decohere a 1e-24 kg mass at 8.5e+26 /s
+(side) Janse Eq. 1 from Table I (Gisler '22): r_N = 1.00 fm: x <= 2.0e-15, r_N = 3.26 fm: x <= 2.3e-13 (Janse quote 1e-16)
+
+[D2] eps <= 3.36e-06
+   C70 (900 K)                ceiling 55.8/s; allowed x_I in [7.0e-33, 5.8e+04]
+      C3 HEADLINE guaranteed minimum: fraction 3.6e-55 .. 1.2e-37
+      C1 (kappa 0.01 / 1 / 100): fraction 6.0e+20 / 6.0e+18 / 6.0e+16  [excluded by interferometers; excluded]; kappa = 100 would need eps <= 5.6e-23
+      C2 band: fraction 7.0e-17 (Janse upper) / 7.0e-32 (Oppenheim upper) .. 7.0e-08 (lower edge 1e-25)
+   oligoporphyrin (~28 kDa)   ceiling 15.1/s; allowed x_I in [7.2e-31, 5.8e+04]
+      C3 HEADLINE guaranteed minimum: fraction 3.7e-53 .. 1.3e-35
+      C1 (kappa 0.01 / 1 / 100): fraction 6.2e+22 / 6.2e+20 / 6.2e+18  [excluded by interferometers; excluded]; kappa = 100 would need eps <= 5.5e-25
+      C2 band: fraction 7.2e-15 (Janse upper) / 7.2e-30 (Oppenheim upper) .. 7.2e-06 (lower edge 1e-25)
+   Na cluster (~170 kDa)      ceiling 20.2/s; allowed x_I in [2.0e-30, 5.8e+04]
+      C3 HEADLINE guaranteed minimum: fraction 1.1e-52 .. 3.5e-35
+      C1 (kappa 0.01 / 1 / 100): fraction 1.7e+23 / 1.7e+21 / 1.7e+19  [excluded by interferometers; excluded]; kappa = 100 would need eps <= 1.9e-25
+      C2 band: fraction 2.0e-14 (Janse upper) / 2.0e-29 (Oppenheim upper) .. 2.0e-05 (lower edge 1e-25)
+
+[D1] eps <= 1.52e-06
+   C70 (900 K)                ceiling 55.8/s; allowed x_I in [7.9e-33, 6.2e+05]
+      C3 HEADLINE guaranteed minimum: fraction 3.7e-56 .. 1.3e-38
+      C1 (kappa 0.01 / 1 / 100): fraction 6.7e+20 / 6.7e+18 / 6.7e+16  [excluded by interferometers; excluded]; kappa = 100 would need eps <= 2.3e-23
+      C2 band: fraction 7.9e-17 (Janse upper) / 7.9e-32 (Oppenheim upper) .. 7.9e-08 (lower edge 1e-25)
+   oligoporphyrin (~28 kDa)   ceiling 15.1/s; allowed x_I in [6.9e-31, 6.2e+05]
+      C3 HEADLINE guaranteed minimum: fraction 3.3e-54 .. 1.1e-36
+      C1 (kappa 0.01 / 1 / 100): fraction 5.8e+22 / 5.8e+20 / 5.8e+18  [excluded by interferometers; excluded]; kappa = 100 would need eps <= 2.6e-25
+      C2 band: fraction 6.9e-15 (Janse upper) / 6.9e-30 (Oppenheim upper) .. 6.9e-06 (lower edge 1e-25)
+   Na cluster (~170 kDa)      ceiling 20.2/s; allowed x_I in [2.1e-30, 6.2e+05]
+      C3 HEADLINE guaranteed minimum: fraction 9.8e-54 .. 3.3e-36
+      C1 (kappa 0.01 / 1 / 100): fraction 1.8e+23 / 1.8e+21 / 1.8e+19  [excluded by interferometers; excluded]; kappa = 100 would need eps <= 8.7e-26
+      C2 band: fraction 2.1e-14 (Janse upper) / 2.1e-29 (Oppenheim upper) .. 2.1e-05 (lower edge 1e-25)

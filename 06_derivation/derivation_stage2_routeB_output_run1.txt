@@ -1,0 +1,55 @@
+Benchmarks
+  B1 charge = mass reproduces F18 lower bound: l_P^2 D2 >= 1.00e-40 (paper 1e-40)  PASS
+  B2 Planck normalisation = Diosi-Penrose rate: |ratio - 1| = 1.1e-16  PASS
+  B3 eps -> 0 gives zero decoherence and zero EP signal  PASS
+  B4 lambda_I * sigma_a,I^2 constant over D2_I = 1e-45..1e-15: relative spread 3.9e-16  PASS
+  (side) F16 with the paper's inputs (sigma_a 1e-7, T 1e2, N 1e26, r_N 1e-15) gives l_P^2 D2 <= 2.2e-11; the paper quotes 1e-9
+
+Planck normalisation l_P^2 D2 = m_P^2/c = 1.58e-24 kg^2 s m^-1
+
+[D2] Earth x_E = 0.0381 atoms/u; test-mass difference 1.6226e-02
+   Route B EP bound (eta = eps^2 x_E dx): eps <= 3.36e-06   (stage 1 used the Route A form eta = eps dx: 4.31e-13)
+   stage 1 window on D2_I: 66-67 orders as printed; 38-40 with the corrected eps
+   C70 (900 K)                R = 0.58 nm, ceiling 55.8/s
+      C1 valid (Planck D2_I inside [4.7e-54, 6.9e-11]): True; lambda_I = 1.7e-26 / 1.7e-28 / 1.7e-30 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 3.0e-28  [unobservable]
+      C2 band (D2_I = D2): fraction 4.7e-30 .. 4.7e-19 (Janse lower end) / 4.7e-14 (F18 lower end)
+      C3 guaranteed minimum: fraction 1.4e-60 .. 6.8e-44
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 6.0e-41
+   oligoporphyrin (~28 kDa)   R = 1.95 nm, ceiling 15.1/s
+      C1 valid (Planck D2_I inside [4.0e-51, 6.9e-11]): True; lambda_I = 3.8e-24 / 3.8e-26 / 3.8e-28 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 2.6e-25  [unobservable]
+      C2 band (D2_I = D2): fraction 4.0e-27 .. 4.0e-16 (Janse lower end) / 4.0e-11 (F18 lower end)
+      C3 guaranteed minimum: fraction 1.2e-57 .. 5.8e-41
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 7.5e-38
+   Na cluster (~170 kDa)      R = 4.11 nm, ceiling 20.2/s
+      C1 valid (Planck D2_I inside [2.1e-50, 6.9e-11]): True; lambda_I = 2.6e-23 / 2.6e-25 / 2.6e-27 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 1.3e-24  [unobservable]
+      C2 band (D2_I = D2): fraction 2.1e-26 .. 2.1e-15 (Janse lower end) / 2.1e-10 (F18 lower end)
+      C3 guaranteed minimum: fraction 6.1e-57 .. 3.0e-40
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 9.6e-37
+
+[D1] Earth x_E = 0.0571 k_B/u; test-mass difference 5.2987e-02
+   Route B EP bound (eta = eps^2 x_E dx): eps <= 1.52e-06   (stage 1 used the Route A form eta = eps dx: 1.32e-13)
+   stage 1 window on D2_I: 68-69 orders as printed; 39-41 with the corrected eps
+   C70 (900 K)                R = 0.58 nm, ceiling 55.8/s
+      C1 valid (Planck D2_I inside [6.0e-54, 3.4e-10]): True; lambda_I = 2.1e-26 / 2.1e-28 / 2.1e-30 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 3.8e-28  [unobservable]
+      C2 band (D2_I = D2): fraction 6.0e-30 .. 6.0e-19 (Janse lower end) / 6.0e-14 (F18 lower end)
+      C3 guaranteed minimum: fraction 3.6e-61 .. 1.8e-44
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 6.0e-41
+   oligoporphyrin (~28 kDa)   R = 1.95 nm, ceiling 15.1/s
+      C1 valid (Planck D2_I inside [3.6e-51, 3.4e-10]): True; lambda_I = 3.5e-24 / 3.5e-26 / 3.5e-28 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 2.3e-25  [unobservable]
+      C2 band (D2_I = D2): fraction 3.6e-27 .. 3.6e-16 (Janse lower end) / 3.6e-11 (F18 lower end)
+      C3 guaranteed minimum: fraction 2.2e-58 .. 1.1e-41
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 7.5e-38
+   Na cluster (~170 kDa)      R = 4.11 nm, ceiling 20.2/s
+      C1 valid (Planck D2_I inside [2.1e-50, 3.4e-10]): True; lambda_I = 2.7e-23 / 2.7e-25 / 2.7e-27 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 1.3e-24  [unobservable]
+      C2 band (D2_I = D2): fraction 2.1e-26 .. 2.1e-15 (Janse lower end) / 2.1e-10 (F18 lower end)
+      C3 guaranteed minimum: fraction 1.3e-57 .. 6.2e-41
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 9.6e-37
+
+thresholds: prediction if C1 fraction >= 6.5e-04 (like-for-like 1.9e-03); excluded if > 1
+C1 scaling: lambda_I = G (eps m_u I)^2 / (kappa hbar R), i.e. proportional to I^2 / R, not to I

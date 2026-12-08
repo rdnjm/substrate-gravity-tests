@@ -1,0 +1,7 @@
+{
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "scipy": "1.17.1",
+ "crpropa_g_GIT_DESC": "3.3.1",
+ "crpropa_data_path": "/home/donut/miniforge3/envs/crp/share/crpropa/"
+}

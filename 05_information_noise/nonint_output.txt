@@ -1,0 +1,9 @@
+D1 entropy       R1 local       B1 Earth heat flow                 X_min =  7.64e+04 (at r_c = 1.0e-03 m; X at 100 nm = 1.26e+05)  -> excluded
+D1 entropy       R2 whole body  B4 LISA Pathfinder                 X_min =    0.0134 (at r_c = 1.0e-03 m; X at 100 nm = 0.0221)  -> survives
+D2 atoms         R1 local       B1 Earth heat flow                 X_min =  5.35e+04 (at r_c = 1.0e-03 m; X at 100 nm = 9.37e+04)  -> excluded
+D2 atoms         R1 local       B2 cryogenic bulk (m_a = 200 u)    X_min =   3.3e+03 (at r_c = 1.0e-03 m; X at 100 nm = 5.78e+03)  -> excluded
+D3 config. bits  R1 local       B3 Antarctic ice                   X_min =       241 (at r_c = 1.0e-03 m; X at 100 nm = 513)  -> excluded
+D2 atoms         R2 whole body  B4 LISA Pathfinder (post hoc)      X_min =   0.00511 (at r_c = 1.0e-03 m; X at 100 nm = 0.00895)  -> survives   [post hoc, not pre-registered]
+
+Not assessed: D1/D2/D3 under coloured or dissipative noise; D3 under R2 (no configurationally disordered free test mass benchmark).
+saved nonint_checks.csv

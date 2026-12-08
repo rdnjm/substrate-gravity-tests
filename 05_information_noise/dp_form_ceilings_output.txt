@@ -1,0 +1,18 @@
+I^2/R form: lambda_I = g G (m_u I)^2 / (hbar R), g = eps^2/kappa
+
+                              experiment measure        I     R_nm  ceiling_per_s  g_max_interferometer  g_max_EP_kappa_min  lam_at_EP  frac_of_ceiling_at_EP
+     C70, no heating (Hackermüller 2004)      D2 7.00e+01 5.81e-01       5.58e+01              3.79e+18            1.13e-09   1.66e-26               2.98e-28
+     C70, no heating (Hackermüller 2004)      D1 1.74e+02 5.81e-01       5.58e+01              6.12e+17            2.31e-10   2.11e-26               3.78e-28
+Oligoporphyrin ~28 kDa (Fein 2019, LUMI)      D2 1.95e+03 1.95e+00       1.51e+01              4.44e+15            1.13e-09   3.83e-24               2.54e-25
+Oligoporphyrin ~28 kDa (Fein 2019, LUMI)      D1 4.09e+03 1.95e+00       1.51e+01              1.01e+15            2.31e-10   3.46e-24               2.30e-25
+     Na cluster ~170 kDa (Pedalino 2026)      D2 7.39e+03 4.11e+00       2.02e+01              8.71e+14            1.13e-09   2.62e-23               1.30e-24
+     Na cluster ~170 kDa (Pedalino 2026)      D1 1.65e+04 4.11e+00       2.02e+01              1.75e+14            2.31e-10   2.67e-23               1.32e-24
+
+[D1] tightest interferometric bound: g <= 1.7e+14 (Na cluster ~170 kDa (Pedalino 2026)); EP with kappa >= 0.01: g <= 2.3e-10 (EP tighter by 8e+23)
+
+[D2] tightest interferometric bound: g <= 8.7e+14 (Na cluster ~170 kDa (Pedalino 2026)); EP with kappa >= 0.01: g <= 1.1e-09 (EP tighter by 8e+23)
+
+Forecast: what coherence time would see the EP-allowed rate (D2, x = I m_u / M = 1/A, kappa = 1e-2)?
+   MAQRO-class 1e10 u silica: R = 1.2e-07 m, lambda_I = 4.0e-15 /s -> coherence time ~ 2.5e+14 s (superposition separation must exceed R)
+   BMV-class 1e-14 kg diamond: R = 8.8e-07 m, lambda_I = 5.6e-10 /s -> coherence time ~ 1.8e+09 s (superposition separation must exceed R)
+   mg-scale 1e-6 kg osmium sphere: R = 2.2e-04 m, lambda_I = 9.0e+01 /s -> coherence time ~ 1.1e-02 s (superposition separation must exceed R)

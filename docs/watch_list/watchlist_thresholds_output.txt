@@ -1,0 +1,107 @@
+=== A1/A2  Oppenheim CQ windows in the Janse figure of merit FOM_D2 = S_a N (m^2 s^-3) ===
+Pedalino-input lower bounds: M = 2.823e-22 kg, lambda <= 20.2 /s, R = 6.63 nm -> discrete 1.40e-23 kg s, non-local 5.95e-37 kg^2 s/m
+  discrete lower=1.00e-25 [Oppenheim Eq.46 (1e-24 kg, 10/s)      ] FOM to close: Janse-cal 2.98e-10, Oppenheim-cal 1.00e-10
+  discrete lower=1.00e-25 [Janse Eq.4                            ] FOM to close: Janse-cal 2.98e-10, Oppenheim-cal 1.00e-10
+  discrete lower=1.40e-23 [Pedalino 2026 inputs                  ] FOM to close: Janse-cal 4.16e-08, Oppenheim-cal 1.40e-08
+  nonlocal lower=1.00e-40 [Oppenheim Eq.47 (1e-24 kg, 1 nm, 10/s)] FOM to close: Janse-cal 2.98e-17, Oppenheim-cal 1.00e-17
+  nonlocal lower=1.00e-35 [Janse Eq.5                            ] FOM to close: Janse-cal 2.98e-12, Oppenheim-cal 1.00e-12
+  nonlocal lower=5.95e-37 [Pedalino 2026 inputs                  ] FOM to close: Janse-cal 1.77e-13, Oppenheim-cal 5.95e-14
+  current FOMs (Janse Table I): Asenbaum '17 (atom interferometer, relative) 2.41e-11; Armano '18 LISA Pathfinder (differential) 1.78e-05; Gisler '22 nanowire (best direct, on Earth) 0.298; Fuchs '24 levitated magnet 5.92; Westphal '21 mg torsion pendulum 1.15e+04
+
+  required one-sided acceleration ASD sqrt(FOM/N) (m s^-2 Hz^-1/2) for the most and least demanding thresholds:
+    discrete Rb cloud 1e6 atoms (Asenbaum-type)   N = 1.00e+06: ASD <= 1.00e-08 ... 2.04e-07
+    discrete 1 ug Au                              N = 3.06e+15: ASD <= 1.81e-13 ... 3.69e-12
+    discrete 1 mg Au                              N = 3.06e+18: ASD <= 5.72e-15 ... 1.17e-13
+    discrete 90 mg Au (Westphal source)           N = 2.75e+20: ASD <= 6.03e-16 ... 1.23e-14
+    discrete 2.55 kg Os sphere (Angeli Table I)   N = 8.07e+24: ASD <= 3.52e-18 ... 7.18e-17
+    discrete 1.928 kg AuPt LPF test mass          N = 5.92e+24: ASD <= 4.11e-18 ... 8.38e-17
+    nonlocal Rb cloud 1e6 atoms (Asenbaum-type)   N = 1.00e+06: ASD <= 3.16e-12 ... 1.73e-09
+    nonlocal 1 ug Au                              N = 3.06e+15: ASD <= 5.72e-17 ... 3.12e-14
+    nonlocal 1 mg Au                              N = 3.06e+18: ASD <= 1.81e-18 ... 9.87e-16
+    nonlocal 90 mg Au (Westphal source)           N = 2.75e+20: ASD <= 1.91e-19 ... 1.04e-16
+    nonlocal 2.55 kg Os sphere (Angeli Table I)   N = 8.07e+24: ASD <= 1.11e-21 ... 6.08e-19
+    nonlocal 1.928 kg AuPt LPF test mass          N = 5.92e+24: ASD <= 1.30e-21 ... 7.09e-19
+
+  FOM_D2 of planned targets (if run as absolute measurements):
+    Angeli Table I thermal floor, 2.55 kg Os                   ASD 8.24e-20 -> FOM 5.48e-14; closes (both calibrations): discrete/Oppenheim, discrete/Janse, discrete/Pedalino, nonlocal/Janse, nonlocal/Pedalino
+    Fabiano 1e-18 m/s^2/rtHz, 1 mg Au                          ASD 1.00e-18 -> FOM 3.06e-18; closes (both calibrations): discrete/Oppenheim, discrete/Janse, discrete/Pedalino, nonlocal/Oppenheim, nonlocal/Janse, nonlocal/Pedalino
+    1e-18 m/s^2/rtHz, 90 mg Au                                 ASD 1.00e-18 -> FOM 2.75e-16; closes (both calibrations): discrete/Oppenheim, discrete/Janse, discrete/Pedalino, nonlocal/Janse, nonlocal/Pedalino
+    LPF 1.74e-15 (Janse value 1.78e-5 uses differential ASD)   ASD 1.74e-15 -> FOM 1.79e-05; closes (both calibrations): none
+
+  closing from below: matter-wave mass needed to lift the lower bound to today's (Janse) upper bound
+    tau =   0.01 s: discrete M >= 1.00e-14 kg (6.0e+12 u); non-local M >= 1.35e-14 kg (8.2e+12 u)
+    tau =   0.10 s: discrete M >= 1.00e-15 kg (6.0e+11 u); non-local M >= 3.40e-15 kg (2.0e+12 u)
+    tau =   1.00 s: discrete M >= 1.00e-16 kg (6.0e+10 u); non-local M >= 8.54e-16 kg (5.1e+11 u)
+    tau =  10.00 s: discrete M >= 1.00e-17 kg (6.0e+09 u); non-local M >= 2.15e-16 kg (1.3e+11 u)
+    tau = 100.00 s: discrete M >= 1.00e-18 kg (6.0e+08 u); non-local M >= 5.39e-17 kg (3.2e+10 u)
+
+=== A3  non-entangling threshold, S_a(one-sided, per mass) < 4 G hbar / d^3 (Fabiano Eq. 26, converted) ===
+  d =    0.1 mm: ASD < 1.68e-16 m s^-2 Hz^-1/2   (Fabiano's own two-sided-sum form: sqrt(4 G hbar/d^3) = same number)
+  d =    0.2 mm: ASD < 5.93e-17 m s^-2 Hz^-1/2   (Fabiano's own two-sided-sum form: sqrt(4 G hbar/d^3) = same number)
+  d =    1.0 mm: ASD < 5.31e-18 m s^-2 Hz^-1/2   (Fabiano's own two-sided-sum form: sqrt(4 G hbar/d^3) = same number)
+  d =    3.0 mm: ASD < 1.02e-18 m s^-2 Hz^-1/2   (Fabiano's own two-sided-sum form: sqrt(4 G hbar/d^3) = same number)
+  d =   10.0 mm: ASD < 1.68e-19 m s^-2 Hz^-1/2   (Fabiano's own two-sided-sum form: sqrt(4 G hbar/d^3) = same number)
+  d =   60.0 mm: ASD < 1.14e-20 m s^-2 Hz^-1/2   (Fabiano's own two-sided-sum form: sqrt(4 G hbar/d^3) = same number)
+  d =  100.0 mm: ASD < 5.31e-21 m s^-2 Hz^-1/2   (Fabiano's own two-sided-sum form: sqrt(4 G hbar/d^3) = same number)
+  Fabiano quote check: 4 G hbar (1 mg)^2/(1 mm)^3 = 2.82e-47 N^2/Hz (paper: 2.8e-47); LPF/threshold ASD ratio at 1 mm: 328
+  Angeli Table I: m = 2.56 kg, d = 6 cm, Gamma_G = 6.28e-04 /s, gravity-noise ASD 8.07e-21 (2 G hbar/d^3 -> 8.07e-21); thermal ASD at Q = 2e10, 10 mK: 8.24e-20; Gamma_th = 6.55e-02 /s; Gamma_G/Gamma_th = 0.010; integration for r = 0.01: 1.8 d (x25 for 5 sigma: 46 d)
+  Q/T needed for Gamma_th = Gamma_G: 2.1e+14 /K (Angeli: 2e14); with r = 0.01: 2.1e+12 /K
+
+=== A4  CQ-specific floor S_a >= 8 sqrt5 G hbar /(15 pi l^3) (Fabiano Eq. 45), one-sided = 2x ===
+  l =    0.1 mm: ASD floor 7.31e-17; LPF (l = 46 mm) / floor = 2.38e+01
+  l =    1.0 mm: ASD floor 2.31e-18; LPF (l = 46 mm) / floor = 7.53e+02
+  l =   10.0 mm: ASD floor 7.31e-20; LPF (l = 46 mm) / floor = 2.38e+04
+  l =   46.0 mm: ASD floor 7.41e-21; LPF (l = 46 mm) / floor = 2.35e+05
+
+=== A5  BMV toy (repo parameters) ===
+  entangling phase over 2.5 s: 0.314 rad (rate 0.126 rad/s); repo dephasing ceiling 0.03 /s -> gamma*t = 0.075
+  m = 1e-15 kg: entangling phase 0.00314 rad
+  m = 1e-14 kg: entangling phase 0.314 rad
+  m = 1e-13 kg: entangling phase 31.4 rad
+
+=== B  information-dependent noise, whole-body reading ===
+  D1: today's ceiling 1.22e-03 (r_c << grating), 3.43e-03 (100 nm), 2.10e-01 (1 um) /s per k_B
+  D2: today's ceiling 2.73e-03 (r_c << grating), 7.65e-03 (100 nm), 4.41e-01 (1 um) /s per atom
+  reference rates per atom: grav. nuclear 2.6e-13, grav. atomic 4.9e-18, Hubble 2.27e-18 /s
+  D2 target 10x          Lambda = 2.73e-04 /s: interferometer needs N*tau >= 1.88e+02 atom s (5 % visibility, r_c << dx)
+  D2 target 100x         Lambda = 2.73e-05 /s: interferometer needs N*tau >= 1.88e+03 atom s (5 % visibility, r_c << dx)
+  D2 target grav-nuclear Lambda = 2.56e-13 /s: interferometer needs N*tau >= 2.00e+11 atom s (5 % visibility, r_c << dx)
+
+  force-noise reach on the whole-body Lambda (per atom D2 / per k_B D1), r_c = 100 nm and 1 um:
+    LISA Pathfinder (per TM; differential/sqrt2)         r_c =   100 nm: D2 8.54e-01 (ceiling/this = 8.95e-03); D1 1.55e-01 (293 K)
+    LISA Pathfinder (per TM; differential/sqrt2)         r_c =  1000 nm: D2 8.54e+01 (ceiling/this = 5.16e-03); D1 1.55e+01 (293 K)
+    LISA requirement-level (same TM, 3 fm/s^2/rtHz per TM) r_c =   100 nm: D2 5.08e+00 (ceiling/this = 1.51e-03); D1 9.23e-01 (293 K)
+    LISA requirement-level (same TM, 3 fm/s^2/rtHz per TM) r_c =  1000 nm: D2 5.08e+02 (ceiling/this = 8.68e-04); D1 9.23e+01 (293 K)
+    Fuchs '24 levitated magnet (Janse Table I)           r_c =   100 nm: D2 5.93e+04 (ceiling/this = 1.29e-07); D1 2.06e+13 (~mK, D1 ~0)
+    Fuchs '24 levitated magnet (Janse Table I)           r_c =  1000 nm: D2 5.93e+06 (ceiling/this = 7.43e-08); D1 2.06e+15 (~mK, D1 ~0)
+    Angeli Table I mK pendulum (thermal-floor ASD)       r_c =   100 nm: D2 4.92e-09 (ceiling/this = 1.56e+06); D1 7.88e+03 (10 mK, D1 ~0)
+    Angeli Table I mK pendulum (thermal-floor ASD)       r_c =  1000 nm: D2 4.92e-07 (ceiling/this = 8.96e+05); D1 7.88e+05 (10 mK, D1 ~0)
+  repo check: LPF D2 limit at 100 nm from decision_space.references() = 0.854 /s; here 0.854 /s
+
+=== B3  local per-atom (D2) with cutoff, independent per atom (model B): heating to exclude the ceiling rate ===
+  r_c =   10 nm, Pb/Au-like, theta_D 105 K  white 2.07e-06 W/kg; f_c =     1 GHz: sharp 1.97e-16, Lorentzian 1.29e-12 W/kg
+  r_c =   10 nm, Pb/Au-like, theta_D 105 K  white 2.07e-06 W/kg; f_c =    10 GHz: sharp 1.97e-13, Lorentzian 1.29e-10 W/kg
+  r_c =   10 nm, Pb/Au-like, theta_D 105 K  white 2.07e-06 W/kg; f_c =   100 GHz: sharp 1.97e-10, Lorentzian 1.21e-08 W/kg
+  r_c =   10 nm, Fe, theta_D 470 K          white 2.64e-05 W/kg; f_c =     1 GHz: sharp 2.81e-17, Lorentzian 8.25e-13 W/kg
+  r_c =   10 nm, Fe, theta_D 470 K          white 2.64e-05 W/kg; f_c =    10 GHz: sharp 2.81e-14, Lorentzian 8.23e-11 W/kg
+  r_c =   10 nm, Fe, theta_D 470 K          white 2.64e-05 W/kg; f_c =   100 GHz: sharp 2.81e-11, Lorentzian 8.12e-09 W/kg
+  r_c =  100 nm, Pb/Au-like, theta_D 105 K  white 5.78e-08 W/kg; f_c =     1 GHz: sharp 5.52e-18, Lorentzian 3.62e-14 W/kg
+  r_c =  100 nm, Pb/Au-like, theta_D 105 K  white 5.78e-08 W/kg; f_c =    10 GHz: sharp 5.52e-15, Lorentzian 3.60e-12 W/kg
+  r_c =  100 nm, Pb/Au-like, theta_D 105 K  white 5.78e-08 W/kg; f_c =   100 GHz: sharp 5.52e-12, Lorentzian 3.37e-10 W/kg
+  r_c =  100 nm, Fe, theta_D 470 K          white 7.38e-07 W/kg; f_c =     1 GHz: sharp 7.85e-19, Lorentzian 2.31e-14 W/kg
+  r_c =  100 nm, Fe, theta_D 470 K          white 7.38e-07 W/kg; f_c =    10 GHz: sharp 7.85e-16, Lorentzian 2.30e-12 W/kg
+  r_c =  100 nm, Fe, theta_D 470 K          white 7.38e-07 W/kg; f_c =   100 GHz: sharp 7.85e-13, Lorentzian 2.27e-10 W/kg
+  (repo benchmarks: cryogenic 1e-11 W/kg (prereg B2); QUEST-DMC-derived 2.9e-11 W/kg, underground 4.5e-12 W/kg (6 Nov notes))
+
+=== S  projected reach of surveyed experiments (inputs from retrieved sources; assumptions flagged) ===
+  MAGIS-100 initial spec     ASD 9.8e-14, N 1e+06: FOM 9.6e-21 -> below thresholds: discrete/Oppenheim, discrete/Janse, discrete/Pedalino, nonlocal/Oppenheim, nonlocal/Janse, nonlocal/Pedalino
+  MAGIS-100 upgraded spec    ASD 5.9e-16, N 1e+08: FOM 3.5e-23 -> below thresholds: discrete/Oppenheim, discrete/Janse, discrete/Pedalino, nonlocal/Oppenheim, nonlocal/Janse, nonlocal/Pedalino
+  Westphal '21 (Janse Table I)           ASD 4.16e-09; A3 threshold at d = 2.4 mm: 1.43e-18; gap 2.9e+09x in ASD
+  Fuchs '24 levitated magnet             ASD 1.25e-09; A3 threshold at d = 1.0 mm: 5.31e-18; gap 2.4e+08x in ASD
+  Herbst '26 mK membrane (1.3 mg, kHz)   ASD 6.10e-10; A3 threshold at d = 1.0 mm: 5.31e-18; gap 1.1e+08x in ASD
+  LPF per TM (no nearby source)          ASD 1.23e-15; A3 threshold at d = 1.0 mm: 5.31e-18; gap 2.3e+02x in ASD
+  Na cluster 1 MDa at 25 m/s (22 % loss)       M = 1.66e-21 kg, tau = 0.0786 s: CQ lower bounds discrete 5.3e-22 kg s (closes from below if > 1e-16), non-local 7.3e-35 (if > 1e-24); D2 whole-body Lambda <= 7.3e-05 /s per atom (38x below today's ceiling; gravity-nuclear ref 2.6e-13)
+  Na cluster 1 MDa at 25 m/s (5 % loss)        M = 1.66e-21 kg, tau = 0.0786 s: CQ lower bounds discrete 2.5e-21 kg s (closes from below if > 1e-16), non-local 3.5e-34 (if > 1e-24); D2 whole-body Lambda <= 1.5e-05 /s per atom (182x below today's ceiling; gravity-nuclear ref 2.6e-13)
+  MAQRO-class silica 1e9 u, 100 s (5 % loss)   M = 1.66e-18 kg, tau = 100 s: CQ lower bounds discrete 3.2e-15 kg s (closes from below if > 1e-16), non-local 5.9e-26 (if > 1e-24); D2 whole-body Lambda <= 1.0e-11 /s per atom (266451837x below today's ceiling; gravity-nuclear ref 2.6e-13)
+  MAQRO-class silica 1e10 u, 100 s (5 % loss)  M = 1.66e-17 kg, tau = 100 s: CQ lower bounds discrete 3.2e-14 kg s (closes from below if > 1e-16), non-local 2.7e-24 (if > 1e-24); D2 whole-body Lambda <= 1.0e-12 /s per atom (2664518367x below today's ceiling; gravity-nuclear ref 2.6e-13)
+  (MAQRO-class numbers are illustrative: masses >~1e9 u and 10-100 s free evolution from the MAQRO-PF white paper; superposition size vs r_c not modelled; silica mean atomic mass 20 u)

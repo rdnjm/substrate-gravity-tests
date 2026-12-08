@@ -1,0 +1,40 @@
+Check at eps = MICROSCOPE bound (must match stage 2):
+   C70 (900 K)                C3 (A_N = 195, U = 1e-24) 1.4e-45   C1 (kappa 0.01) 3.0e-28
+   oligoporphyrin (~28 kDa)   C3 (A_N = 195, U = 1e-24) 1.2e-42   C1 (kappa 0.01) 2.5e-25
+   Na cluster (~170 kDa)      C3 (A_N = 195, U = 1e-24) 6.1e-42   C1 (kappa 0.01) 1.3e-24
+
+eps (and Yukawa strength alpha relative to gravity, same-material test bodies) at which the information
+decoherence reaches each threshold; D2 measure; valid for lambda_Y >> object radius (nm):
+
+                  object closure                       setting              threshold     eps  alpha_Au  alpha_W  alpha_Si
+             C70 (900 K)      C3 {'U_mass': 1e-24, 'A': 195.0}        today's ceiling 5.5e+05   7.8e+06  8.9e+06   3.8e+08
+             C70 (900 K)      C3 {'U_mass': 1e-24, 'A': 195.0} worth testing (6.5e-4) 8.8e+04   2.0e+05  2.3e+05   9.8e+06
+             C70 (900 K)      C3 {'U_mass': 1e-09, 'A': 195.0}        today's ceiling 3.1e+09   2.5e+14  2.8e+14   1.2e+16
+             C70 (900 K)      C3 {'U_mass': 1e-09, 'A': 195.0} worth testing (6.5e-4) 4.9e+08   6.3e+12  7.2e+12   3.1e+14
+             C70 (900 K)      C1               {'kappa': 0.01}        today's ceiling 1.9e+08   9.8e+11  1.1e+12   4.8e+13
+             C70 (900 K)      C1               {'kappa': 0.01} worth testing (6.5e-4) 5.0e+06   6.3e+08  7.3e+08   3.1e+10
+             C70 (900 K)      C1                {'kappa': 1.0}        today's ceiling 1.9e+09   9.8e+13  1.1e+14   4.8e+15
+             C70 (900 K)      C1                {'kappa': 1.0} worth testing (6.5e-4) 5.0e+07   6.3e+10  7.3e+10   3.1e+12
+oligoporphyrin (~28 kDa)      C3 {'U_mass': 1e-24, 'A': 195.0}        today's ceiling 1.0e+05   2.7e+05  3.1e+05   1.3e+07
+oligoporphyrin (~28 kDa)      C3 {'U_mass': 1e-24, 'A': 195.0} worth testing (6.5e-4) 1.6e+04   6.8e+03  7.8e+03   3.3e+05
+oligoporphyrin (~28 kDa)      C3 {'U_mass': 1e-09, 'A': 195.0}        today's ceiling 5.7e+08   8.4e+12  9.7e+12   4.1e+14
+oligoporphyrin (~28 kDa)      C3 {'U_mass': 1e-09, 'A': 195.0} worth testing (6.5e-4) 9.1e+07   2.1e+11  2.5e+11   1.1e+13
+oligoporphyrin (~28 kDa)      C1               {'kappa': 0.01}        today's ceiling 6.7e+06   1.1e+09  1.3e+09   5.6e+10
+oligoporphyrin (~28 kDa)      C1               {'kappa': 0.01} worth testing (6.5e-4) 1.7e+05   7.4e+05  8.5e+05   3.7e+07
+oligoporphyrin (~28 kDa)      C1                {'kappa': 1.0}        today's ceiling 6.7e+07   1.1e+11  1.3e+11   5.6e+12
+oligoporphyrin (~28 kDa)      C1                {'kappa': 1.0} worth testing (6.5e-4) 1.7e+06   7.4e+07  8.5e+07   3.7e+09
+   Na cluster (~170 kDa)      C3 {'U_mass': 1e-24, 'A': 195.0}        today's ceiling 6.8e+04   1.2e+05  1.4e+05   5.8e+06
+   Na cluster (~170 kDa)      C3 {'U_mass': 1e-24, 'A': 195.0} worth testing (6.5e-4) 1.1e+04   3.0e+03  3.5e+03   1.5e+05
+   Na cluster (~170 kDa)      C3 {'U_mass': 1e-09, 'A': 195.0}        today's ceiling 3.8e+08   3.7e+12  4.3e+12   1.8e+14
+   Na cluster (~170 kDa)      C3 {'U_mass': 1e-09, 'A': 195.0} worth testing (6.5e-4) 6.1e+07   9.5e+10  1.1e+11   4.7e+12
+   Na cluster (~170 kDa)      C1               {'kappa': 0.01}        today's ceiling 3.0e+06   2.2e+08  2.6e+08   1.1e+10
+   Na cluster (~170 kDa)      C1               {'kappa': 0.01} worth testing (6.5e-4) 7.5e+04   1.5e+05  1.7e+05   7.2e+06
+   Na cluster (~170 kDa)      C1                {'kappa': 1.0}        today's ceiling 3.0e+07   2.2e+10  2.6e+10   1.1e+12
+   Na cluster (~170 kDa)      C1                {'kappa': 1.0} worth testing (6.5e-4) 7.5e+05   1.5e+07  1.7e+07   7.2e+08
+
+Na cluster, today's ceiling:
+   C3 {'U_mass': 1e-24, 'A': 195.0}: eps = 6.8e+04, alpha(Au-Au) = 1.2e+05
+   C3 {'U_mass': 1e-09, 'A': 195.0}: eps = 3.8e+08, alpha(Au-Au) = 3.7e+12
+   C1 {'kappa': 0.01}: eps = 3.0e+06, alpha(Au-Au) = 2.2e+08
+   C1 {'kappa': 1.0}: eps = 3.0e+07, alpha(Au-Au) = 2.2e+10
+Force tests: alpha <= 1 for lambda_Y > 38.6 um (Lee et al. 2020), so these eps are excluded there; whether they are allowed below ~10 um depends on Casimir-range exclusion curves (not digitised here).

@@ -1,0 +1,65 @@
+lam,alpha,l,profile,cls,rho,phi_true,phi,recovered,verdict,config_validated
+0.25,3.25,32,edge,none,0.0,2.0823181521810286e-14,0.0,True,local reweighting,True
+0.25,3.25,32,interior,none,0.0,6.668348933705208e-14,0.0,True,local reweighting,True
+0.25,3.25,32,random,none,0.0,1.448733200240763e-14,0.0,True,local reweighting,True
+0.25,3.25,32,edge,N1,0.1,0.10123908757850886,0.10123246849788124,True,local reweighting,True
+0.25,3.25,32,edge,N1,1.0,0.7099431979508651,0.7099429806204484,True,non-local,True
+0.25,3.25,32,edge,N3,0.1,0.10584919558243032,0.10584295845832016,True,local reweighting,True
+0.25,3.25,32,edge,N3,1.0,0.7285605145901298,0.7285603272557553,True,non-local,True
+0.25,3.25,32,edge,N4,reviewer,0.6934710324318542,0.6934707639925776,True,non-local,True
+0.25,3.5,32,edge,none,0.0,1.628581039301563e-14,0.0,True,local reweighting,True
+0.25,3.5,32,interior,none,0.0,1.4193770366465259e-13,0.0,True,local reweighting,True
+0.25,3.5,32,random,none,0.0,1.1840514931446842e-14,0.0,True,local reweighting,True
+0.25,3.5,32,edge,N1,0.1,0.1021520452693083,0.10214549670974687,True,local reweighting,True
+0.25,3.5,32,edge,N1,1.0,0.7128817082977554,0.7128814963563198,True,non-local,True
+0.25,3.5,32,edge,N3,0.1,0.10690194290150092,0.10689578037892068,True,local reweighting,True
+0.25,3.5,32,edge,N3,1.0,0.7319010244090698,0.7319008425083309,True,non-local,True
+0.25,3.5,32,edge,N4,reviewer,0.6945128508828972,0.6945125844605285,True,non-local,True
+0.25,3.75,32,edge,none,0.0,2.2236992389616177e-14,0.0,True,local reweighting,True
+0.25,3.75,32,interior,none,0.0,8.287035304038508e-14,0.0,True,local reweighting,True
+0.25,3.75,32,random,none,0.0,9.954624105253664e-15,0.0,True,local reweighting,True
+0.25,3.75,32,edge,N1,0.1,0.10277376533852857,0.10276725908836405,True,local reweighting,True
+0.25,3.75,32,edge,N1,1.0,0.7148521511029966,0.7148519425830073,True,non-local,True
+0.25,3.75,32,edge,N3,0.1,0.1076259144021944,0.10761979761127742,True,local reweighting,True
+0.25,3.75,32,edge,N3,1.0,0.7341750143474968,0.7341748359487686,True,non-local,True
+0.25,3.75,32,edge,N4,reviewer,0.6950312128496955,0.6950309472601112,True,non-local,True
+1.0,3.25,32,edge,none,0.0,1.1664369742876941e-14,0.0,True,local reweighting,True
+1.0,3.25,32,interior,none,0.0,9.434986051983665e-14,0.0,True,local reweighting,True
+1.0,3.25,32,random,none,0.0,5.776194883516916e-15,0.0,True,local reweighting,True
+1.0,3.25,32,edge,N1,0.1,0.10039622257947821,0.10038954477623191,True,local reweighting,True
+1.0,3.25,32,edge,N1,1.0,0.706976388944462,0.7069761664409542,True,non-local,True
+1.0,3.25,32,edge,N3,0.1,0.10408679968931153,0.10408043864126335,True,local reweighting,True
+1.0,3.25,32,edge,N3,1.0,0.7232532580196152,0.7232530612721184,True,non-local,True
+1.0,3.25,32,edge,N4,reviewer,0.6937633215967522,0.6937630556046189,True,non-local,True
+1.0,3.5,32,edge,none,0.0,1.1223782905721224e-14,0.0,True,local reweighting,True
+1.0,3.5,32,interior,none,0.0,6.353606092091177e-14,0.0,True,local reweighting,True
+1.0,3.5,32,random,none,0.0,4.9456981218523056e-15,0.0,True,local reweighting,True
+1.0,3.5,32,edge,N1,0.1,0.10096757154304181,0.10096098212074768,True,local reweighting,True
+1.0,3.5,32,edge,N1,1.0,0.7088472136984157,0.7088469961628586,True,non-local,True
+1.0,3.5,32,edge,N3,0.1,0.1049430002626499,0.10493674399618907,True,local reweighting,True
+1.0,3.5,32,edge,N3,1.0,0.7258663873785274,0.725866196573635,True,non-local,True
+1.0,3.5,32,edge,N4,reviewer,0.695560253330592,0.6955599917523899,True,non-local,True
+1.0,3.75,32,edge,none,0.0,1.2865429864515656e-14,0.0,True,local reweighting,True
+1.0,3.75,32,interior,none,0.0,1.4339074028026706e-13,0.0,True,local reweighting,True
+1.0,3.75,32,random,none,0.0,5.649605126626063e-15,0.0,True,local reweighting,True
+1.0,3.75,32,edge,N1,0.1,0.10137681046645489,0.10137026379427318,True,local reweighting,True
+1.0,3.75,32,edge,N1,1.0,0.7101824392363157,0.7101822245471303,True,non-local,True
+1.0,3.75,32,edge,N3,0.1,0.10557743511978662,0.1055712354574152,True,local reweighting,True
+1.0,3.75,32,edge,N3,1.0,0.7278017327372887,0.7278015456299582,True,non-local,True
+1.0,3.75,32,edge,N4,reviewer,0.6964069636928283,0.6964067037134494,True,non-local,True
+0.5,3.0,32,edge,none,0.0,7.467322312898193e-15,0.0,True,local reweighting,True
+0.5,3.0,32,interior,none,0.0,1.0476783698907021e-13,0.0,True,local reweighting,True
+0.5,3.0,32,random,none,0.0,1.0782014239657825e-14,0.0,True,local reweighting,True
+0.5,3.0,32,edge,N1,0.1,0.09810314555609541,0.09809625079393691,True,local reweighting,True
+0.5,3.0,32,edge,N1,1.0,0.6993798951877896,0.6993796571855159,True,non-local,True
+0.5,3.0,32,edge,N3,0.1,0.1020090531750786,0.10200250773330713,True,local reweighting,True
+0.5,3.0,32,edge,N3,1.0,0.7160565976357782,0.7160563881663243,True,non-local,True
+0.5,3.0,32,edge,N4,reviewer,0.6896707948676484,0.6896705186984003,True,non-local,True
+0.5,3.9,32,edge,none,0.0,2.4708692645694485e-14,0.0,True,local reweighting,True
+0.5,3.9,32,interior,none,0.0,9.169433104701903e-14,0.0,True,local reweighting,True
+0.5,3.9,32,random,none,0.0,1.545361266047425e-14,0.0,True,local reweighting,True
+0.5,3.9,32,edge,N1,0.1,0.10204436113540888,0.10203782670914263,True,local reweighting,True
+0.5,3.9,32,edge,N1,1.0,0.7124699961177935,0.7124697842250416,True,non-local,True
+0.5,3.9,32,edge,N3,0.1,0.10670559611786944,0.10669944065642414,True,local reweighting,True
+0.5,3.9,32,edge,N3,1.0,0.7312698667335626,0.7312696844304769,True,non-local,True
+0.5,3.9,32,edge,N4,reviewer,0.6955180033837636,0.6955177397227269,True,non-local,True

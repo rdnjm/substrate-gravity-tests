@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# large CRPropa outputs and exports (not tracked)
+07_lorentz_bounds/crpropa/out/
+*_fine.npz
+# large result files (> 1 MB; regenerate with the scripts in each folder)
+08_everpresent_lambda/h1_chi2.npz
+08_everpresent_lambda/h2_chi2.npz
+08_everpresent_lambda/h1_convergence_chi2.npz
+07_lorentz_bounds/scan_results.json
+07_lorentz_bounds/crpropa/results/scan.csv.gz
+07_lorentz_bounds/crpropa/results_followup/scan_*.csv.gz
+07_lorentz_bounds/crpropa/results_mixed/fits_union_EPOS.csv.gz
+07_lorentz_bounds/crpropa/results_toys/combos_d50.npz

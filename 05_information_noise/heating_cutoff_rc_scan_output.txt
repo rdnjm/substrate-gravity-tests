@@ -1,0 +1,35 @@
+Allowed cutoff for local per-atom (D2) noise vs r_c (GHz unless stated)
+benchmark                            r_c         X    A sharp     A Lor.        B sharp         B Lor.
+Earth heat flow (iron, 56 u)    1.00e-09  3.35e+08      20.76    0.05539   14.1-14.1    0.309-0.309 
+Earth heat flow (iron, 56 u)    3.02e-09  3.67e+07       10.7    0.05539   29.5-29.5    0.933-0.933 
+Earth heat flow (iron, 56 u)    1.00e-08  3.35e+06      5.217    0.05539   65.5-65.5     3.09-3.09  
+Earth heat flow (iron, 56 u)    3.02e-08   3.7e+05      2.686    0.05517    136-136      9.29-9.29  
+Earth heat flow (iron, 56 u)    1.00e-07  9.37e+04      1.069    0.03311    216-216      18.5-18.5  
+Earth heat flow (iron, 56 u)    3.02e-07  5.89e+04     0.3885    0.01383    252-252      23.3-23.3  
+Earth heat flow (iron, 56 u)    1.00e-06   5.4e+04     0.1194   0.004362    259-259      24.3-24.3  
+Earth heat flow (iron, 56 u)    1.00e-05  5.35e+04    0.01196  0.0004381    260-260      24.4-24.4  
+Earth heat flow (iron, 56 u)    1.00e-04  5.35e+04   0.001196  4.382e-05    260-260      24.4-24.4  
+Earth heat flow (iron, 56 u)    1.00e-03  5.35e+04  0.0001196  4.382e-06    260-260      24.4-24.4  
+cryogenic bulk (200 u)          1.00e-09  2.07e+07      36.24     0.2229   7.97-12.5    0.278-0.437 
+cryogenic bulk (200 u)          3.02e-09  2.27e+06      18.68     0.2229   16.7-26.2    0.839-1.32  
+cryogenic bulk (200 u)          1.00e-08  2.07e+05      9.116     0.2229     37-58.1     2.78-4.37  
+cryogenic bulk (200 u)          3.02e-08  2.28e+04      4.701     0.2221   77.1-121      8.36-13.1  
+cryogenic bulk (200 u)          1.00e-07  5.78e+03      1.874     0.1333    122-192      16.6-26.1  
+cryogenic bulk (200 u)          3.02e-07  3.63e+03     0.6822     0.0557    142-224        21-32.9  
+cryogenic bulk (200 u)          1.00e-06  3.33e+03     0.2097    0.01757    146-230      21.9-34.4  
+cryogenic bulk (200 u)          1.00e-05   3.3e+03    0.02101   0.001764    147-231        22-34.5  
+cryogenic bulk (200 u)          1.00e-04   3.3e+03   0.002101  0.0001764    147-231        22-34.5  
+cryogenic bulk (200 u)          1.00e-03   3.3e+03  0.0002101  1.764e-05    147-231        22-34.5  
+
+Strictest benchmark at each r_c (minimum allowed cutoff over Earth and cryostat):
+  r_c = 1.00e-09 m: A sharp 20.8 GHz, A Lorentzian 55.4 MHz;  B sharp 7.97 GHz, B Lorentzian 0.278 GHz
+  r_c = 3.02e-09 m: A sharp 10.7 GHz, A Lorentzian 55.4 MHz;  B sharp 16.7 GHz, B Lorentzian 0.839 GHz
+  r_c = 1.00e-08 m: A sharp 5.22 GHz, A Lorentzian 55.4 MHz;  B sharp 37 GHz, B Lorentzian 2.78 GHz
+  r_c = 3.02e-08 m: A sharp 2.69 GHz, A Lorentzian 55.2 MHz;  B sharp 77.1 GHz, B Lorentzian 8.36 GHz
+  r_c = 1.00e-07 m: A sharp 1.07 GHz, A Lorentzian 33.1 MHz;  B sharp 122 GHz, B Lorentzian 16.6 GHz
+  r_c = 3.02e-07 m: A sharp 0.389 GHz, A Lorentzian 13.8 MHz;  B sharp 142 GHz, B Lorentzian 21 GHz
+  r_c = 1.00e-06 m: A sharp 0.119 GHz, A Lorentzian 4.36 MHz;  B sharp 146 GHz, B Lorentzian 21.9 GHz
+  r_c = 1.00e-05 m: A sharp 0.012 GHz, A Lorentzian 0.438 MHz;  B sharp 147 GHz, B Lorentzian 22 GHz
+  r_c = 1.00e-04 m: A sharp 0.0012 GHz, A Lorentzian 0.0438 MHz;  B sharp 147 GHz, B Lorentzian 22 GHz
+  r_c = 1.00e-03 m: A sharp 0.00012 GHz, A Lorentzian 0.00438 MHz;  B sharp 147 GHz, B Lorentzian 22 GHz
+saved heating_cutoff_rc_scan.csv

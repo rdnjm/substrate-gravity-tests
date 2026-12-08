@@ -1,0 +1,33 @@
+T2: gold cluster (N=127) vs oligoporphyrin (N=1728) at 25000 u;  today's Lambda_N ceiling 2.73e-03 /s
+
+ tau=   7 ms: at today's ceiling the species difference is 3.0% in visibility
+ tau=  12 ms: at today's ceiling the species difference is 5.1% in visibility
+ tau=  25 ms: at today's ceiling the species difference is 10.4% in visibility
+
+ reach (3 sigma) on Lambda_N in units of today's ceiling, stat error 2% per species:
+   tau=   7 ms  sys 0.05:  7.46x  sys 0.10: 14.13x  sys 0.20: 27.84x
+   tau=  12 ms  sys 0.05:  4.35x  sys 0.10:  8.24x  sys 0.20: 16.24x
+   tau=  25 ms  sys 0.05:  2.09x  sys 0.10:  3.96x  sys 0.20:  7.80x
+   with a 4-point pressure scan ([1, 2, 4, 8] x 9e-9 mbar), tau=12 ms, sys 0.10: 8.20x
+   collisional loss (rough, geometric, H2 at 300 K), p = 9.0e-09 mbar: gold (r=0.80 nm) 1.30%, porphyrin (r=1.88 nm, density 1.5 ASSUMED) 5.78%  -> differential 4.48%
+   collisional loss (rough, geometric, H2 at 300 K), p = 7.2e-08 mbar: gold (r=0.80 nm) 9.95%, porphyrin (r=1.88 nm, density 1.5 ASSUMED) 37.89%  -> differential 27.94%
+
+T1: heating series, C70, thermal emission as background (amplitude free in the fit)
+  window 900-1900 K:
+    extra rate   20/s at 900 K (C70 ceiling = 56/s), error 0.005: detected 100%   (+ linear drift term:   1%)
+    extra rate   20/s at 900 K (C70 ceiling = 56/s), error 0.010: detected  77%   (+ linear drift term:   0%)
+    extra rate   56/s at 900 K (C70 ceiling = 56/s), error 0.005: detected 100%   (+ linear drift term:   6%)
+    extra rate   56/s at 900 K (C70 ceiling = 56/s), error 0.010: detected 100%   (+ linear drift term:   1%)
+    extra rate  100/s at 900 K (C70 ceiling = 56/s), error 0.005: detected 100%   (+ linear drift term:  32%)
+    extra rate  100/s at 900 K (C70 ceiling = 56/s), error 0.010: detected 100%   (+ linear drift term:   4%)
+    false alarm, no entropy noise, true emission spectrum 'flat' but fitted with 'c70' template: 9%
+  window 900-1600 K:
+    extra rate   20/s at 900 K (C70 ceiling = 56/s), error 0.005: detected  99%   (+ linear drift term:   0%)
+    extra rate   20/s at 900 K (C70 ceiling = 56/s), error 0.010: detected  39%   (+ linear drift term:   0%)
+    extra rate   56/s at 900 K (C70 ceiling = 56/s), error 0.005: detected 100%   (+ linear drift term:   1%)
+    extra rate   56/s at 900 K (C70 ceiling = 56/s), error 0.010: detected 100%   (+ linear drift term:   0%)
+    extra rate  100/s at 900 K (C70 ceiling = 56/s), error 0.005: detected 100%   (+ linear drift term:   5%)
+    extra rate  100/s at 900 K (C70 ceiling = 56/s), error 0.010: detected 100%   (+ linear drift term:   1%)
+    false alarm, no entropy noise, true emission spectrum 'flat' but fitted with 'c70' template: 0%
+
+saved information_noise_forecast.png

@@ -1,0 +1,5 @@
+topo,n,method,mean,std,count,se,source
+chain,12,exact Pauli-string Lanczos,0.38654787915169636,0.028225739936858594,10,0.008925762684405036,out/size_rows_12_pauli_chain.json
+ladder,12,exact Pauli-string Lanczos,0.7365,0.0296,10,0.0093,out/size_rows_12_pauli_ladder.json (4 Dec 2026)
+chain,40,exact Pauli-string Lanczos,0.3941539996984014,0.02522276853666676,30,0.004605026430087984,out/inf_chain40.json
+ladder,40,exact Pauli-string Lanczos,0.7266209594864678,0.030480673356158852,6,0.012443682789839271,out/inf_ladder40.json (committed earlier)

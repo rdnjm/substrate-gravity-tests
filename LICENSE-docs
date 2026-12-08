@@ -1,0 +1,19 @@
+Text, figures, data and paper: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Jeremy Jacala
+
+Except where noted below, all non-code content of this repository is licensed under CC BY 4.0. This covers:
+documentation and reports (*.md), figures (*.png and other images), result tables and data files written by this
+project (*.csv, *.csv.gz, *.json, *.npz), and the paper in paper/.
+
+You may share and adapt this material for any purpose, provided you give appropriate credit, provide a link to the
+licence, and indicate if changes were made.
+
+Summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Source code (*.py, *.sh) is licensed separately under the MIT License (see LICENSE).
+
+Third-party values: the tables in 07_lorentz_bounds/crpropa/data/ and other inputs transcribed from published papers
+(Pierre Auger Collaboration and others) are cited at the point of use. They are reproduced for reference and remain
+attributable to their original publications; this licence covers only this project's own work.

@@ -1,0 +1,80 @@
+Benchmarks
+  B1 charge = mass reproduces F18 lower bound: l_P^2 D2 >= 1.00e-40 (paper 1e-40)  PASS
+  B2 Planck normalisation = Diosi-Penrose rate: |ratio - 1| = 1.1e-16  PASS
+  B3 eps -> 0 gives zero decoherence and zero EP signal  PASS
+  B4 lambda_I * sigma_a,I^2 constant over D2_I = 1e-45..1e-15: relative spread 3.9e-16  PASS
+  (side) F16 with the paper's inputs (sigma_a 1e-7, T 1e2, N 1e26, r_N 1e-15) gives l_P^2 D2 <= 2.2e-11; the paper quotes 1e-9
+
+Planck normalisation l_P^2 D2 = m_P^2/c = hbar/G = 1.58e-24 kg^2 s m^-1 (units: A1.3)
+
+B5 (A1.2): Planck convention applied to the mass field (Q = M)
+   vs upper bound Janse conservative (1e-24, primary): 1.0e-24  ->  Planck value EXCLUDED (ratio 1.6)
+   vs upper bound Oppenheim F16 as quoted (1e-9): 1.0e-09  ->  Planck value inside (ratio 1.6e-15)
+   vs upper bound Oppenheim F16 recomputed: 2.2e-11  ->  Planck value inside (ratio 7e-14)
+   vs upper bound Janse contested atom-interferometer (~1e-34): 1.0e-34  ->  Planck value EXCLUDED (ratio 1.6e+10)
+   B5 primary (kappa = 1 vs Janse conservative): FAIL; largest surviving kappa = 0.63
+
+Other equivalence-principle tests (A1.6): eps_max = sqrt(eta / (x_source * dx))
+   [D2] MICROSCOPE Ti-Pt (Earth)     x_src 0.0381  dx 0.0162  eta <= 7.0e-15  ->  eps <= 3.36e-06
+   [D2] Eot-Wash Be-Ti (Earth)       x_src 0.0381  dx 0.0901  eta <= 3.9e-13  ->  eps <= 1.07e-05
+   [D2] Eot-Wash Be-Al (Earth)       x_src 0.0381  dx 0.0739  eta <= 3.3e-13  ->  eps <= 1.08e-05
+   [D2] Eot-Wash Be-Ti (Sun)         x_src 0.7879  dx 0.0901  eta <= 1.3e-12  ->  eps <= 4.20e-06
+   [D2] Eot-Wash Be-Al (Sun)         x_src 0.7879  dx 0.0739  eta <= 1.3e-12  ->  eps <= 4.76e-06
+   [D2] LLR Earth-Moon (Sun)         x_src 0.7879  dx 0.0074  eta <= 3.4e-13  ->  eps <= 7.63e-06
+   [D1] MICROSCOPE Ti-Pt (Earth)     x_src 0.0571  dx 0.0530  eta <= 7.0e-15  ->  eps <= 1.52e-06
+   [D1] Eot-Wash Be-Ti (Earth)       x_src 0.0571  dx 0.0496  eta <= 3.9e-13  ->  eps <= 1.17e-05
+   [D1] Eot-Wash Be-Al (Earth)       x_src 0.0571  dx 0.0006  eta <= 3.3e-13  ->  eps <= 9.54e-05
+   [D1] Eot-Wash Be-Ti (Sun)         x_src 1.1819  dx 0.0496  eta <= 1.3e-12  ->  eps <= 4.62e-06
+   [D1] Eot-Wash Be-Al (Sun)         x_src 1.1819  dx 0.0006  eta <= 1.3e-12  ->  eps <= 4.19e-05
+   [D1] LLR Earth-Moon (Sun)         x_src 1.1819  dx 0.0111  eta <= 3.4e-13  ->  eps <= 5.09e-06
+   [D2] tightest: MICROSCOPE Ti-Pt (Earth) (eps <= 3.36e-06)
+   [D1] tightest: MICROSCOPE Ti-Pt (Earth) (eps <= 1.52e-06)
+
+[D2] Earth x_E = 0.0381 atoms/u; test-mass difference 1.6226e-02
+   Route B EP bound used: eps <= 3.36e-06 (MICROSCOPE Ti-Pt (Earth)); MICROSCOPE alone 3.36e-06   (stage 1 used the Route A form eta = eps dx: 4.31e-13)
+   stage 1 window on D2_I: 66-67 orders as printed; 38-40 with the corrected eps
+   C70 (900 K)                R = 0.58 nm, ceiling 55.8/s
+      C3 HEADLINE, guaranteed minimum: fraction of ceiling 1.4e-60 .. 6.8e-44
+      C1 valid (Planck D2_I inside [4.7e-54, 6.9e-11]): True; lambda_I = 1.7e-26 / 1.7e-28 / 1.7e-30 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 3.0e-28  [fixed by Planck naturalness; unobservable]
+      C2 band (D2_I = D2): fraction 4.7e-30 .. 4.7e-19 (Janse lower end) / 4.7e-14 (F18 lower end)
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 6.0e-41
+   oligoporphyrin (~28 kDa)   R = 1.95 nm, ceiling 15.1/s
+      C3 HEADLINE, guaranteed minimum: fraction of ceiling 1.2e-57 .. 5.8e-41
+      C1 valid (Planck D2_I inside [4.0e-51, 6.9e-11]): True; lambda_I = 3.8e-24 / 3.8e-26 / 3.8e-28 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 2.6e-25  [fixed by Planck naturalness; unobservable]
+      C2 band (D2_I = D2): fraction 4.0e-27 .. 4.0e-16 (Janse lower end) / 4.0e-11 (F18 lower end)
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 7.5e-38
+   Na cluster (~170 kDa)      R = 4.11 nm, ceiling 20.2/s
+      C3 HEADLINE, guaranteed minimum: fraction of ceiling 6.1e-57 .. 3.0e-40
+      C1 valid (Planck D2_I inside [2.1e-50, 6.9e-11]): True; lambda_I = 2.6e-23 / 2.6e-25 / 2.6e-27 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 1.3e-24  [fixed by Planck naturalness; unobservable]
+      C2 band (D2_I = D2): fraction 2.1e-26 .. 2.1e-15 (Janse lower end) / 2.1e-10 (F18 lower end)
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 9.6e-37
+
+[D1] Earth x_E = 0.0571 k_B/u; test-mass difference 5.2987e-02
+   Route B EP bound used: eps <= 1.52e-06 (MICROSCOPE Ti-Pt (Earth)); MICROSCOPE alone 1.52e-06   (stage 1 used the Route A form eta = eps dx: 1.32e-13)
+   stage 1 window on D2_I: 68-69 orders as printed; 39-41 with the corrected eps
+   C70 (900 K)                R = 0.58 nm, ceiling 55.8/s
+      C3 HEADLINE, guaranteed minimum: fraction of ceiling 3.6e-61 .. 1.8e-44
+      C1 valid (Planck D2_I inside [6.0e-54, 3.4e-10]): True; lambda_I = 2.1e-26 / 2.1e-28 / 2.1e-30 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 3.8e-28  [fixed by Planck naturalness; unobservable]
+      C2 band (D2_I = D2): fraction 6.0e-30 .. 6.0e-19 (Janse lower end) / 6.0e-14 (F18 lower end)
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 6.0e-41
+   oligoporphyrin (~28 kDa)   R = 1.95 nm, ceiling 15.1/s
+      C3 HEADLINE, guaranteed minimum: fraction of ceiling 2.2e-58 .. 1.1e-41
+      C1 valid (Planck D2_I inside [3.6e-51, 3.4e-10]): True; lambda_I = 3.5e-24 / 3.5e-26 / 3.5e-28 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 2.3e-25  [fixed by Planck naturalness; unobservable]
+      C2 band (D2_I = D2): fraction 3.6e-27 .. 3.6e-16 (Janse lower end) / 3.6e-11 (F18 lower end)
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 7.5e-38
+   Na cluster (~170 kDa)      R = 4.11 nm, ceiling 20.2/s
+      C3 HEADLINE, guaranteed minimum: fraction of ceiling 1.3e-57 .. 6.2e-41
+      C1 valid (Planck D2_I inside [2.1e-50, 3.4e-10]): True; lambda_I = 2.7e-23 / 2.7e-25 / 2.7e-27 /s (kappa 0.01/1/100)
+      C1 fraction of ceiling (kappa 0.01) = 1.3e-24  [fixed by Planck naturalness; unobservable]
+      C2 band (D2_I = D2): fraction 2.1e-26 .. 2.1e-15 (Janse lower end) / 2.1e-10 (F18 lower end)
+      (side) this object alone bounds the mass field: l_P^2 D2 >= 9.6e-37
+
+thresholds: prediction if C1 fraction >= 6.5e-04 (like-for-like 1.9e-03); excluded if > 1
+C1 scaling: lambda_I = G (eps m_u I)^2 / (kappa hbar R), i.e. proportional to I^2 / R, not to I
+C1 label (A1.1): 'fixed by Planck naturalness' (not derived); a convention that already fails for gravity (B5: kappa = 1 excluded; survives only for kappa <= 0.63)
+C2 (A1.4): band, not fixed (window 11-16 orders wide)

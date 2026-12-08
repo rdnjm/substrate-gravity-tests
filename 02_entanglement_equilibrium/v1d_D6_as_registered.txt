@@ -1,0 +1,18 @@
+fermion sector sign -1 (matches ED)
+where    l    N   S'                 Kgeo'              mismatch
+inside   32  400  -6.6260270979e-02  -6.6258856464e-02  +2.1348e-05
+inside   32  800  -6.7259927002e-02  -6.7258334866e-02  +2.3672e-05
+inside   96  400  -5.7198520897e-02  -5.7198540162e-02  -3.3680e-07
+inside   96  800  -6.4669775078e-02  -6.4669657149e-02  +1.8236e-06
+outside  32  400  +9.6737037381e-04  +9.6734993349e-04  +2.1130e-05
+outside  32  800  +1.0684509533e-03  +1.0684277640e-03  +2.1704e-05
+outside  96  400  -2.3619121203e-03  -2.3618986233e-03  +5.7145e-06
+outside  96  800  +5.1639759691e-04  +5.1640199672e-04  -8.5201e-06
+
+inside  l= 32: |m800|/|m400| =    1.109   grows (as registered): True   (script tolerance 1.5x+1e-4: False; 1.5x alone: False)
+inside  l= 96: |m800|/|m400| =    5.414   grows (as registered): True   (script tolerance 1.5x+1e-4: False; 1.5x alone: True)
+outside l= 32: |m800|/|m400| =    1.027   grows (as registered): True   (script tolerance 1.5x+1e-4: False; 1.5x alone: False)
+outside l= 96: |m800|/|m400| =    1.491   grows (as registered): True   (script tolerance 1.5x+1e-4: False; 1.5x alone: False)
+
+D6 as registered: mismatch < 1 % at these points: True; grows when N is doubled: True -> FAIL (as worded)
+D6 with the script's unregistered tolerance: grows = False

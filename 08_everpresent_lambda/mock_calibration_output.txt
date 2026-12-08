@@ -1,0 +1,7 @@
+alpha_t = 0.0005: lambda_data = 0.77 (committed 0.8), Lbar* = 2.35, t95 = 1.58 [1.56, 1.59], false exclusion at 2.71: 0.000, at 3.84: 0.000  (298s)
+alpha_t = 0.001: lambda_data = 1.90 (committed 1.9), Lbar* = 2.3, t95 = 3.82 [3.79, 3.84], false exclusion at 2.71: 0.219, at 3.84: 0.046  (571s)
+alpha_t = 0.002: lambda_data = 4.52 (committed 4.5), Lbar* = 2.4, t95 = 6.27 [6.10, 6.44], false exclusion at 2.71: 0.200, at 3.84: 0.150  (848s)
+alpha_t = 0.003: lambda_data = 6.73 (committed 6.7), Lbar* = 2.55, t95 = 6.58 [5.97, 6.99], false exclusion at 2.71: 0.109, at 3.84: 0.087  (1114s)
+alpha_t = 0.004: lambda_data = 8.43 (committed 8.4), Lbar* = 2.6, t95 = 3.48 [2.91, 3.80], false exclusion at 2.71: 0.061, at 3.84: 0.044  (1389s)
+calibrated alpha_95 = 0.0029202868413116343 (t95 bootstrap 16-84 %: 0.003054227418826196 - 0.0026750496892014976); asymptotic: 1.74e-3 (3.84), 1.31e-3 (2.71)
+supernova-preferred alpha >= 5.1e-3 excluded: True

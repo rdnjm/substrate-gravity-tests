@@ -1,0 +1,7 @@
+# Pierre Auger Collaboration, arXiv:2209.05926 (JCAP 2023), Table 1: 95% CL upper limits on the integral
+# photon flux above E0 [1e-3 km^-2 sr^-1 yr^-1] for a power-law photon spectrum E^-alpha. Exposure 46,900 km^2 sr yr.
+# Integral photon-fraction limits (alpha=2): 1.6, 1.2, 3.2 % above 10, 20, 40 EeV (Sec. 6 of the paper).
+E0_EeV,alpha1,alpha2,alpha3,fraction_alpha2_percent
+10,1.48,2.11,2.86,1.6
+20,0.273,0.312,0.332,1.2
+40,0.162,0.172,0.166,3.2

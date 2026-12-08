@@ -1,0 +1,12 @@
+check model A, x = 0.05: sharp 9.386e-08 (0.3009 x^5 = 9.403e-08); Lorentzian 1.659e-03 ((2/3) x^2 = 1.667e-03)
+check model A, x = 0.1: sharp 2.988e-06 (0.3009 x^5 = 3.009e-06); Lorentzian 6.555e-03 ((2/3) x^2 = 6.667e-03)
+
+Allowed cutoff for local per-atom (D2) noise at r_c = 100 nm:
+  Earth heat flow (iron, 56 u)   X = 9.37e+04   A (correlated): sharp < 1.07 GHz, Lorentzian < 33 MHz   B (independent): sharp < 216-216 GHz, Lorentzian < 18.5-18.5 GHz
+  cryogenic bulk (200 u)         X = 5.78e+03   A (correlated): sharp < 1.87 GHz, Lorentzian < 133 MHz   B (independent): sharp < 122-192 GHz, Lorentzian < 16.6-26.1 GHz
+
+Whole-body per-atom noise: cap per atom (1/s), interferometer vs force sensors (all residual noise as signal):
+  r_c =  10 nm: interferometer 2.73e-03; cantilever 1.74 (636x weaker); Paul trap 2.49 (910x weaker)
+  r_c = 100 nm: interferometer 7.65e-03; cantilever 174 (22744x weaker); Paul trap 249 (32516x weaker)
+  (a clamped cantilever is part of a larger bound body under the whole-body rule; only isolated objects count)
+saved heating_cutoff.csv

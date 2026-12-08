@@ -1,0 +1,7 @@
+# <Xmax> = X0 + D lg(E/E0) + fE <lnA>,  fE = xi - D/ln10 + delta lg(E/E0);  sigma^2(Xmax) = sigma_p^2[1 + a<lnA> + b<(lnA)^2>] + fE^2 Var(lnA)
+# sigma_p^2 = p0 + p1 lg(E/E0) + p2 lg^2(E/E0), a = a0 + a1 lg(E/E0); E0 = 1e19 eV; g/cm^2 (p in g^2/cm^4)
+model,X0,D,xi,delta,p0,p1,p2,a0,a1,b,source
+EPOS-LHC,806.1,55.6,0.15,0.83,3284,-260,132,-0.462,-0.0008,0.059,"arXiv:1307.5059 (ICRC 2013, Auger), Tables 1-2"
+QGSJetII-04,790.4,54.4,-0.31,0.24,3738,-375,-21,-0.397,0.0008,0.046,"arXiv:1307.5059 (ICRC 2013, Auger), Tables 1-2"
+Sibyll2.1,795.1,57.7,-0.04,-0.04,2785,-364,152,-0.368,-0.0049,0.039,"JCAP 02 (2013) 026, arXiv:1301.6637, Tables 1-2"
+EPOS1.99,809.7,62.2,0.78,0.08,3279,-47,228,-0.461,-0.0041,0.059,"JCAP 02 (2013) 026, arXiv:1301.6637, Tables 1-2"

@@ -1,0 +1,9 @@
+# Added 3 Dec 2026 (review): pandas was missing from the stated requirements.
+numpy>=2.0
+scipy
+matplotlib
+pandas
+mpmath
+python-flint   # 02/long_range/modular_locality (exact modular kernels at 1200-2400 bits)
+# optional: quimb (substrate_toy_model_v6.py only; never run)
+# optional: torch (07_lorentz_bounds/crpropa/14_gpu_fit.py; CUDA build for GPU use)

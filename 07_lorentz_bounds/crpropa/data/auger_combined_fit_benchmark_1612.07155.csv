@@ -1,0 +1,8 @@
+# Auger combined fit (JCAP 04 (2017) 038): fit above 10^18.7 eV to spectrum and full Xmax distributions; SPG propagation; m = 0;
+# fractions (%) at injection at E0 = 1e18 eV; D = deviance.
+hadronic,minimum,cutoff,gamma,log10_Rcut_V,fH,fHe,fN,fSi,fFe,D,n,D_J,D_Xmax,source
+EPOS-LHC,main,broken exponential,0.96,18.68,0.0,67.3,28.1,4.6,0.0,174.4,119.0,13.3,161.1,arXiv:1612.07155 Table 1
+EPOS-LHC,second,broken exponential,2.04,19.88,0.0,0.0,79.8,20.2,0.0,235.7,119.0,19.5,216.2,arXiv:1612.07155 Table 1
+EPOS-LHC,main,simple exponential,0.27,18.55,,,,,,178.3,,14.4,163.9,arXiv:1612.07155 Table 6
+Sibyll2.1,main,broken exponential,-1.5,18.28,,,,,,243.4,,19.7,223.7,arXiv:1612.07155 Table 5 (gamma at grid edge)
+QGSJetII-04,main,broken exponential,2.08,19.89,,,,,,316.5,,10.5,306.0,arXiv:1612.07155 Table 5
