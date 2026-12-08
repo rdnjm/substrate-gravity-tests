@@ -40,6 +40,10 @@ Every script runs on a laptop (`substrate_toy_model_v6.py` additionally needs `q
 runners use `multiprocessing.Pool`, which fails in some sandboxed Windows environments (named pipes denied); the
 reviewers of 3 Dec 2026 ran the same job functions serially or with threads, with unchanged numerics.
 
+Large result files (over 1 MB; the CRPropa scans and fits in `07_lorentz_bounds/` and the χ² grids in
+`08_everpresent_lambda/`) are not in git. They are archived on Zenodo at
+[doi:10.5281/zenodo.24983326](https://doi.org/10.5281/zenodo.24983326), with the folder each file belongs in.
+
 ---
 
 ## The idea, and the vocabulary used here
