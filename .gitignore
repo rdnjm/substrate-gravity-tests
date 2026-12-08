@@ -13,3 +13,5 @@ __pycache__/
 07_lorentz_bounds/crpropa/results_followup/scan_*.csv.gz
 07_lorentz_bounds/crpropa/results_mixed/fits_union_EPOS.csv.gz
 07_lorentz_bounds/crpropa/results_toys/combos_d50.npz
+# built paper PDF (generate from paper/lattice_uhecr_draft.tex)
+paper/*.pdf
