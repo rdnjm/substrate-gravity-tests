@@ -25,6 +25,7 @@ _s = importlib.util.spec_from_file_location("toys12", os.path.join(HERE, "12_toy
 TY = importlib.util.module_from_spec(_s); _s.loader.exec_module(TY)
 MF = TY.MF
 EXPOSURE, PEN = MF.EXPOSURE, MF.PEN
+PH_SCALE = 1.0   # --ph-scale: photon yield multiplier for the penalty (0 = no photon constraint)
 HYPS = ["li", "-0.5", "-0.4", "-0.3"]          # order fixes the seeds, as in 12_toys.py
 
 
@@ -39,7 +40,7 @@ class GPUFit:
         self.Xp, self.fE, self.s2p, self.a = (tt(np.stack([np.broadcast_to(x[j], x[0].shape) for x in xp])) for j in range(4))
         self.b = tt(np.stack([np.broadcast_to(x[4], x[0].shape) for x in xp]))
         self.eX, self.eS = tt(T.F.eX), tt(T.F.eS)
-        self.lim = tt([T.F.lim[e] for e in (10, 20, 40)])
+        self.lim = tt([T.F.lim[e] for e in (10, 20, 40)]) / (PH_SCALE if PH_SCALE > 0 else 1.0)   # yield x s == limit / s
         self.use_sigma = T.F.use_sigma
         self.nonfinite = 0
 
@@ -60,7 +61,7 @@ class GPUFit:
         DX = torch.sum(((Xm - Xo[:, None, None, :]) / self.eX) ** 2, dim=-1)
         DS = torch.sum(((Sm - So[:, None, None, :]) / self.eS) ** 2, dim=-1) if self.use_sigma else 0.0
         F = torch.einsum("tnrs,nsk->tnrk", n, self.G) / EXPOSURE
-        pen = PEN * torch.sum(torch.clamp(torch.log(torch.clamp(F, min=1e-300) / self.lim), min=0.0) ** 2, dim=-1)
+        pen = (PEN if PH_SCALE > 0 else 0.0) * torch.sum(torch.clamp(torch.log(torch.clamp(F, min=1e-300) / self.lim), min=0.0) ** 2, dim=-1)
         return DJ + DX + DS + pen
 
     def grad_hess(self, u, N, Xo, So):
@@ -143,13 +144,35 @@ def device():
 def pseudo(T, h, t, seed=0):
     """Pseudo-data for hypothesis h, toy t: same truth and seed formula as 12_toys.run_worker (hyps order HYPS)."""
     k = -99.0 if h == "li" else round(float(h), 1)
-    i, u, _ = T.truth(k)
+    i, u = truth(T, k)
     mu, Xm, Sm = T.predict(i, u)
     rng = np.random.default_rng(10007 * (HYPS.index(h) + 1) + t + 1000003 * int(seed))
     N = rng.poisson(mu).astype(float)
     Xo = Xm + rng.normal(size=Xm.size) * T.F.eX
     So = Sm + rng.normal(size=Sm.size) * T.F.eS
     return N, Xo, So
+
+
+TRUTH_ALT = None   # (escale, model): use this combination at grain key k as the truth instead of the best one
+_TRUTH_CACHE = {}
+
+
+def truth(T, k):
+    """Truth for pseudo-data: best real-data combination at k (default), or the --truth-alt combination at k,
+    in both cases refitted to the real data."""
+    if (k, TRUTH_ALT) in _TRUTH_CACHE:
+        return _TRUTH_CACHE[(k, TRUTH_ALT)]
+    if TRUTH_ALT is None:
+        i, u, _ = T.truth(k)
+    else:
+        es, mod = TRUTH_ALT
+        T.set_data(T.N0, T.X0, T.S0)
+        g = T.meta[(T.meta.k == k) & (np.abs(T.meta.escale - es) < 1e-6) & (T.meta.model == mod)]
+        assert len(g) >= 1, f"no combination for k={k}, escale={es}, model={mod}"
+        i = int(g.D_real.idxmin()); _, u = T.fit(i)
+        print(f"[truth-alt] k={k}: row {i}, escale {es}, model {mod}, D_real {float(T.meta.D_real.iloc[i]):.3f}", flush=True)
+    _TRUTH_CACHE[(k, TRUTH_ALT)] = (i, u)
+    return i, u
 
 
 def chunks(n, size):
@@ -239,12 +262,13 @@ def run(a):
     dev = device(); T = TY.Toy(a.out)
     sel = np.where(T.meta.dD_real.values < a.dmax_sub)[0] if a.dmax_sub else np.arange(len(T.meta))
     toys = list(range(a.first, a.first + a.ntoy)); t0 = time.time()
-    G = profiles(T, dev, a.hyp.split(","), toys, sel, a.batch, a.data)
+    G = profiles(T, dev, a.hyp.split(","), toys, sel, a.batch, a.data, seed=a.seed)
     G.to_csv(os.path.join(a.out, f"{a.tag}.csv"), index=False)
     print(f"[run] {a.tag}: {len(toys)} toys, {len(sel)} combinations, {time.time() - t0:.0f} s")
 
 
 def main():
+    global PH_SCALE, TRUTH_ALT
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["bench-real", "bench-toys", "run"])
     ap.add_argument("--out", default="toys"); ap.add_argument("--cpu", default=None)
@@ -253,8 +277,15 @@ def main():
     ap.add_argument("--tag", default="gpu"); ap.add_argument("--chunk", type=int, default=6000)
     ap.add_argument("--batch", type=int, default=24000, help="toy x combination pairs per GPU block")
     ap.add_argument("--data", default=None, help="npz of pseudo-data written by 12_toys.py dump (exact pairing)")
+    ap.add_argument("--ph-scale", type=float, default=1.0, help="photon-yield multiplier in the photon penalty; 0 removes it")
     ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--seed", type=int, default=0, help="seed offset for pseudo-data (0 = as 12_toys.py)")
+    ap.add_argument("--truth-alt", default=None, help="'escale,model': alternative truth combination (same k as the hypothesis)")
     a = ap.parse_args()
+    if a.truth_alt:
+        es, mod = a.truth_alt.split(",", 1); TRUTH_ALT = (float(es), mod)
+    PH_SCALE = a.ph_scale
+    HYPS[:] = a.hyp.split(",")               # seed formula follows the requested hypothesis order
     torch.set_num_threads(a.threads)
     {"bench-real": bench_real, "bench-toys": bench_toys, "run": run}[a.mode](a)
 

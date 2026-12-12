@@ -1,0 +1,12 @@
+prescription,D_LI,crossing,c331,c429,dmin,at,cross_vs_best,min_above,description
+full_nominal,43.3681,-0.295,-0.333,-0.287,0.0,-1.4,-0.295,8.67,"photon+pion cascade, nominal kernels (MAIN)"
+full_pionoff,43.3681,-0.295,-0.333,-0.287,0.0,-1.4,-0.295,8.67,"photon cascade, pion off"
+full_pointlike,43.3681,-0.5,-0.528,-0.492,0.0,-1.5,-0.5,3.84,"photon+pion cascade, point-like kernels"
+full_dipole4,43.3681,-0.31,-0.368,-0.292,-0.0,-1.4,-0.31,3.93,"photon+pion cascade, G^4 kernels"
+pointlike,43.3681,-0.5,-0.528,-0.492,0.0,-1.5,-0.5,3.84,photon cascade point-like
+dipole4,43.3681,-0.31,-0.368,-0.292,-0.0,-1.4,-0.31,3.93,photon cascade G_D^4
+pi0_0,43.3681,-0.295,-0.333,-0.287,0.0,-1.4,-0.295,8.67,"photon cascade, pi0 share 0"
+pi0_1,43.3681,-0.295,-0.333,-0.287,0.0,-1.4,-0.295,8.67,"photon cascade, pi0 share 1"
+rate,43.3681,-0.295,-0.333,-0.287,0.0,-1.4,-0.295,8.67,photon cascade (pion fixed fraction)
+ystar,43.3681,-0.444,-0.462,-0.43,0.0,-1.5,-0.444,5.19,fixed y* (published)
+threshold,43.3681,-0.381,-0.391,-0.373,-1.2,-0.7,-0.408,5.83,cool to threshold

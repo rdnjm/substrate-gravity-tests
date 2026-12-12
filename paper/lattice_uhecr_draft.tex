@@ -21,10 +21,10 @@
 \maketitle
 
 \begin{abstract}
-I constrain the spacing $a$ of a hypothetical spatial lattice whose nearest-neighbour dispersion relation, $E^2 = p^2 - a^2 p^4/12$ for each field, is inherited by composite particles through their parton content as computed by Gagnon and Moore. With this universal subluminal term, photons and electrons carry 130--140 times the proton's coefficient, so the first vacuum-emission channels of an ultra-high-energy nucleon are $N\to N\gamma$ and $N\to N e^+e^-$. They open at $10^{19.04}(a/\lP)^{-1/2}$\,eV, a factor 4.3 in energy below pion emission. I give results at three levels of assumption.
+I constrain the spacing $a$ of a hypothetical spatial lattice whose nearest-neighbour dispersion relation, $E^2 = p^2 - a^2 p^4/12$ for each field, is inherited by composite particles through their parton content as computed by Gagnon and Moore. With this universal subluminal term, photons and electrons carry 130--140 times the proton's coefficient, so the first vacuum-emission channels of an ultra-high-energy nucleon are $N\to N\gamma$ and $N\to N e^+e^-$. They open at $10^{19.04}(a/\lP)^{-1/2}$\,eV, a factor 4.3 in energy below pion emission. I compute the emission spectra, including the nucleon's elastic form factors and inelastic emission $N\to X\gamma$ from measured structure functions, and follow the emission cascade at the source. I give results at three levels of assumption.
 (i) The highest non-empty bin of the Pierre Auger Observatory spectrum, $10^{20.1}$--$10^{20.2}$\,eV, contains six (exposure-corrected) events. Requiring that these cosmic rays are not themselves above threshold gives $a \lesssim 10^{1.5}\,\lP$ for any composition up to iron, and $a\lesssim 10^{-2.0}\,\lP$ if they are protons.
-(ii) I fit the Auger energy spectrum and the first two moments of the $\Xmax$ distribution with a mixed-composition source model, with propagation computed with CRPropa and the lattice term applied at the sources. This excludes $a \gtrsim 10^{-0.4}\,\lP$ for the EPOS-LHC hadronic model. Analysis variants with acceptable fits give bounds from $10^{-0.8}$ to $10^{-0.4}\,\lP$, and no lattice term improves the fit. Pseudo-data show that the observed bound lies within the expected range (median $10^{-0.54}\,\lP$) and that the asymptotic threshold $\Delta(-2\ln L) = 3.84$ gives false-exclusion rates of 4.5--7.5\% near the bound.
-(iii) Pure-proton scenarios give stronger bounds, $a\lesssim 10^{-2.2}\,\lP$ for the best-fitting source model, but require a composition that the $\Xmax$ data do not favour.
+(ii) I fit the Auger energy spectrum and the first two moments of the $\Xmax$ distribution with a mixed-composition source model, with propagation computed with CRPropa and the lattice term applied at the sources. This excludes $a \gtrsim 10^{-0.37}\,\lP$ for the EPOS-LHC hadronic model ($10^{-0.40}$ to $10^{-0.34}\,\lP$ with thresholds calibrated by pseudo-data). Analysis variants with acceptable fits give bounds from $10^{-0.65}$ to $10^{-0.03}\,\lP$, and no lattice term improves the fit significantly. Plausible emission models move the EPOS-LHC bound between $10^{-0.37}$ and $10^{-0.36}\,\lP$.
+(iii) Pure-proton scenarios give stronger bounds, $a\lesssim 10^{-2.1}\,\lP$ for the best-fitting source model, but require a composition that the $\Xmax$ data do not favour.
 Bounds derived from photon fluxes depend on the kinematic threshold of photon pair production. For subluminal electrons this threshold lies at an asymmetric $e^+e^-$ momentum split. The symmetric split often used instead overstates the photon-limited bounds by 0.5--0.7\,dex.
 \end{abstract}
 
@@ -43,7 +43,7 @@ Neither analysis includes emission in vacuum by the cosmic rays themselves. In t
 
 This paper revisits the lattice case with present data and explicit propagation. Relative to the threshold argument of Ref.~\cite{GM2004}, I make three changes:
 \begin{enumerate}
-\item I include all vacuum-emission channels that the universal coefficient opens. These include the photon-producing ones, which open first.
+\item I include all vacuum-emission channels that the universal coefficient opens. These include the photon-producing ones, which open first, and inelastic photon emission, $N\to X\gamma$, which dominates above twice the threshold energy. I compute their emission spectra and follow the resulting emission cascade.
 \item I propagate the products with CRPropa~\cite{CRPropa32} and compare with the Auger energy spectrum~\cite{Auger2020spectrum}, photon flux limits~\cite{Auger2022photons} and $\Xmax$ moments~\cite{Auger2014Xmax}.
 \item I separate results by the assumptions they need, from a model-independent threshold floor to a full mixed-composition fit.
 \end{enumerate}
@@ -54,7 +54,7 @@ Throughout, $\lP$ is the Planck length and $\MP = 1.22089\times10^{19}$\,GeV is 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{paper_fig1_hierarchy.png}
-\caption{Bounds on $\log_{10}(a/\lP)$, ordered by the assumptions they need. Bars show ranges over analysis variants (mixed fit: EPOS-LHC configurations with acceptable fits) or over spectrum-viable source models (pure protons). Grey: the Gagnon--Moore bound converted to Eq.~(\ref{eq:disp}); and the pure-proton bounds, with the exact and symmetric-split pair thresholds, of a source model that does not reproduce the spectrum.}
+\caption{Bounds on $\log_{10}(a/\lP)$, ordered by the assumptions they need. Bars show ranges over analysis variants (mixed fit: EPOS-LHC configurations with acceptable fits; emission models) or over spectrum-viable source models (pure protons). Grey: the Gagnon--Moore bound converted to Eq.~(\ref{eq:disp}); the mixed-fit bound with fixed-fraction emission from an earlier version of this analysis.}
 \label{fig:summary}
 \end{figure}
 
@@ -109,7 +109,75 @@ $e\to e\gamma$ & 18.0439 & 0.9882 \\
 \end{tabular}
 \end{table}
 
-Above threshold, emission is fast on astrophysical scales~\cite{GM2004}. I therefore model it as instantaneous cooling at the source: a nucleon above the lowest open threshold emits repeatedly, each time at the threshold fraction $y^*$, until it falls below threshold. I keep the emitted photons, the $\pi^0$ decay photons and the photons emitted by electrons for the photon analysis. Nuclei are treated in the superposition picture: each nucleon carries $E/A$, so a nucleus emits above $A$ times the nucleon threshold. Coherent emission by the nucleus as a whole is not modelled.
+Nuclei are treated in the superposition picture: each nucleon carries $E/A$, so a nucleus emits above $A$ times the nucleon threshold. Coherent emission by the nucleus as a whole is not modelled. I keep the emitted photons, the $\pi^0$ decay photons and the photons emitted by electrons for the photon analysis.
+
+\subsection{Emission rates and cooling}
+\label{sec:emission}
+Above threshold a nucleon emits repeatedly until it falls below the lowest open threshold. The final nucleon energy and the emitted photons depend on the shape of the emission spectra, which I therefore compute. All rates are tree level and collinear, and the lattice enters only through the dispersion relations of Eq.~(\ref{eq:disp}). I write $P = E/E_{\rm th}(N\to N\gamma)$; at fixed $P$ every rate scales as $(a/\lP)^{1/2}$.
+
+\emph{Kinematics.} Consider $N(p)\to X(1-y)+\gamma(y)$, where $X$ is either the nucleon ($W=m$) or a hadronic state of invariant mass $W$, with coefficient $S_N$. Energy conservation fixes the transverse momentum,
+\begin{equation}
+k_\perp^2 = y(1-y)\left[\xi p^4 D(y) + m^2\right] - yW^2,\qquad D(y) = S_\gamma y^3 + S_N\left[(1-y)^3-1\right].
+\label{eq:kperp}
+\end{equation}
+The photon is off the light cone by $Q^2 = \xi S_\gamma (yp)^4$, which is the momentum transfer seen by the nucleon. For the fits that shape the bound (Sec.~\ref{sec:mixed}), elastic emissions occur at $Q^2 = 0.23$--$1.9$\,GeV$^2$ (5--95\%; median 0.70\,GeV$^2$), so nucleon structure matters.
+
+\emph{Rate.} Contracting the nucleon's hadronic tensor, written with the structure functions $F_1$ and $F_2$, with the two transverse photon polarisations, and using the phase space of the dispersion relations, gives
+\begin{equation}
+\frac{d\Gamma}{dy\,dW^2} = \frac{\alpha}{2p}\left[2F_1(W^2,Q^2) + \frac{k_\perp^2}{y^2}\,\frac{F_2(W^2,Q^2)}{M\nu}\right],\qquad 2M\nu = W^2 - m^2 + Q^2 .
+\label{eq:rate}
+\end{equation}
+For elastic emission, $F_{1,2}$ reduce to the Sachs form factors and Eq.~(\ref{eq:rate}) becomes
+\begin{equation}
+\frac{d\Gamma_{\rm el}}{dy} = \frac{\alpha}{2p\,y^2}\left[2k_\perp^2\,\mathcal{D}(Q^2) + y^2 Q^2\,\mathcal{C}(Q^2)\right],\quad
+\mathcal{D} = \frac{4m^2G_E^2 + Q^2G_M^2}{4m^2+Q^2},\quad \mathcal{C} = G_M^2,
+\label{eq:rate_el}
+\end{equation}
+the combinations that appear in the equivalent-photon flux of an elastic nucleon~\cite{Budnev1975,Luszczak2016}. In the $\mathcal{C}$ term I use $(1-y)Q^2 = k_\perp^2 + y^2m^2$; using the photon off-shellness there instead changes the elastic rate by at most 7\%. A point-like Dirac nucleon ($\mathcal{D}=\mathcal{C}=1$) gives $\alpha[(1+(1-y)^2)k_\perp^2 + y^4m^2]/[2py^2(1-y)]$.
+
+\emph{Form factors and structure functions.}
+\begin{itemize}
+\item \emph{Elastic:} $G_E$ and $G_M$ of the proton and neutron from the BBBA05 parametrisation~\cite{BBBA05}.
+\item \emph{Inelastic, $W<3$\,GeV:} $F_1$ and $F_2$ of the free proton and neutron from the Christy--Bosted fits to resonance-region electron scattering~\cite{ChristyBosted2010,BostedChristy2008}, evaluated with the authors' code; my tabulation reproduces the reference values listed in that code to $5\times10^{-4}$. Above $Q^2 = 10$\,GeV$^2$, the end of the fitted range, I scale the values at $Q^2 = 10$\,GeV$^2$ with the $Q^2$ dependence of ALLM97.
+\item \emph{Inelastic, $W>3$\,GeV:} $F_2$ of the proton from ALLM97~\cite{ALLM97}, with $R = \sigma_L/\sigma_T = 0.18$ and $F_2^n = F_2^p\max(0.25,\,1-0.8x)$. The two descriptions are blended linearly between $W = 2.5$ and 3\,GeV.
+\end{itemize}
+The inelastic channel opens at $P = 1.10$, where $W$ can first reach $m+m_\pi$. Because the structure functions fall much more slowly with $Q^2$ than the elastic form factors, the inelastic rate grows quickly above threshold. For a proton, $\Gamma_{\rm inel}/\Gamma_{\rm el}$ is 0.03 at $P = 1.2$, 0.38 at 1.5, 1.3 at 2, 7.5 at 3 and 92 at 4.3; for a neutron the ratios are 1.4--2.1 times larger.
+
+\emph{Hadronic final state.} The state $X$ carries the momentum fraction $1-y$ and decays to a nucleon, carrying a fraction $z$ of it, plus pions. For $W<2$\,GeV I use isotropic two-body decay to $N\pi$, so that $z$ is uniform between $(E^*- p^*)/W$ and $(E^*+ p^*)/W$. For $W\ge2$\,GeV, $z$ is uniform between 0 and its kinematic maximum. The pion energy is given to a single effective pion, which gives the hardest photon spectrum. Its $\pi^0$ share is 2/3 below $W = 1.4$\,GeV (the $\Delta$ isospin ratio) and 1/3 above. Each $\pi^0$ decays to two photons that share its energy uniformly, and the energy of charged pions is counted as lost.
+
+\emph{Other channels.} Pion emission $N\to N\pi$ is computed from the pseudoscalar vertex with $g^2/4\pi = 13.73$~\cite{Pavan1999} and an axial dipole form factor with $M_A = 1.026$\,GeV~\cite{Bernard2002}; it opens at $P = 4.32$. Pair emission $N\to Ne^+e^-$, computed in a factorised virtual-photon approximation, stays below $9\times10^{-5}$ of the elastic photon rate at all energies and is neglected.
+
+\emph{Cascade.} At each step the channel is chosen with probability $\Gamma_c/\sum_c\Gamma_c$, and the emission variables ($y$, and for inelastic emission also $W$ and $z$) are drawn from the normalised spectra. Cooling tables are computed by dynamic programming on a 0.001-dex grid in $P$ up to $P = 31.6$, with 500 stratified samples per grid point and channel. Above $P = 31.6$, fixed-fraction pion steps are used; the fits that shape the bound inject essentially no nucleons there. Proton and neutron tables are mixed with weights $Z/A$ and $1-Z/A$. Energy is conserved to $2\times10^{-7}$ in every table entry. Table~\ref{tab:cool} gives the mean final nucleon energy for several emission models. The cascade replaces the scheme of an earlier version of this analysis, in which each emission took the threshold fraction $y^*$.
+
+\begin{table}[t]
+\centering
+\caption{Mean final nucleon energy $E_f/E_{\rm th}$ after emission, for a proton injected at $P = E_0/E_{\rm th}$. ``Dipole'': point-like Dirac vertex times $G_D^2(Q^2)$, the main model of an intermediate version of this analysis. ``Sachs'': elastic emission with BBBA05 form factors. ``Sachs + inel.'': the main model of this paper, which adds inelastic and pion emission.}
+\label{tab:cool}
+\begin{tabular}{lccccc}
+\toprule
+$P$ & fixed $y^*$ & dipole & point-like & Sachs & Sachs + inel. \\
+\midrule
+1.2 & 0.392 & 0.643 & 0.321 & 0.632 & 0.625 \\
+1.5 & 0.490 & 0.664 & 0.378 & 0.691 & 0.655 \\
+2 & 0.653 & 0.681 & 0.405 & 0.703 & 0.626 \\
+3 & 0.979 & 0.706 & 0.418 & 0.698 & 0.571 \\
+4.3 & 0.458 & 0.701 & 0.421 & 0.690 & 0.577 \\
+10 & 0.348 & 0.629 & 0.421 & 0.655 & 0.571 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{paper_fig5_emission.png}
+\caption{Emission model.
+(a) Photon spectra of elastic and inelastic emission by a proton at $P = 1.5$ and 3, normalised to the total rate.
+(b) Ratio of inelastic to elastic emission rates.
+(c) Mean final nucleon energy after emission for the models of Table~\ref{tab:cool}.}
+\label{fig:emission}
+\end{figure}
+
+\emph{Where emission happens.} With the elastic dipole rate alone, at $a = \lP$ a cascade from $P\le4.3$ completes within 40\,m (largest of $10^4$ simulated cascades per energy; medians below 0.5\,m). In the main model the total rate is at least 3.7 (proton) and 1.7 (neutron) times the dipole rate at every $P\le4.3$, so each emission step is correspondingly shorter. Propagation never raises the energy per nucleon, so all emission happens at the source. For the fits that shape the bound, 99.9999\% of the nucleons above threshold are injected below $P = 8.7$. There the energy-loss length is below 5\,km even at $\log_{10}(a/\lP) = -1.5$, a fraction $1.5\times10^{-19}$ of the 1\,Mpc distance to the nearest simulated source, except within $10^{-4}$ of threshold, where it grows as $(P-1)^{-1/2}$.
 
 \subsection{Photon pair production}
 \label{sec:pair}
@@ -172,7 +240,7 @@ same, $-14\%$ energy scale & $-2.01$ & $-0.81$ & $+0.28$ & $+0.88$ & $+1.49$ \\
 
 As a cross-check, Gagnon and Moore derive a bound for $N\to N\gamma$, $K_1 > -(4\times10^{22}\,\mathrm{GeV})^{-2}$, from a $3\times10^{20}$\,eV event taken to be a hadron~\cite{GM2004}. Identifying $|K_1| = \xi/2$, this corresponds to $\log_{10}(a/\lP) < -2.83$ in the normalisation of Eq.~(\ref{eq:disp}). Equation~(\ref{eq:floor}) for a proton at that energy gives $-2.88$. The difference is consistent with their rounding of the scale to one significant figure.
 
-The floor assumes that the threshold is sharp, i.e.\ that a particle above threshold sheds its excess energy before reaching us. I support this only by an order-of-magnitude estimate. The emission rate scale $\alpha m^2/E \sim 10^{-3}$\,eV corresponds to decay lengths below a millimetre, so a particle can survive over megaparsecs only if it lies within a very small fraction of threshold. I have not computed the near-threshold rate.
+The floor assumes that the threshold is sharp, i.e.\ that a particle above threshold sheds its excess energy before reaching us. The rates of Sec.~\ref{sec:emission} support this: for $\log_{10}(a/\lP)\ge-1.5$ a nucleon more than $10^{-4}$ above threshold loses its excess within 5\,km. The floor is therefore sharp to better than $10^{-4}$ in energy.
 
 \section{Propagation and comparison with data}
 \label{sec:method}
@@ -188,8 +256,8 @@ Secondary photons were recorded at creation. Arbitrary source models are obtaine
 
 Every threshold depends only on energy, and propagation only lowers energies, so emission can occur only at the source. I therefore apply the lattice term at injection. Primaries whose energy per nucleon is above the lowest open threshold are replaced by two components:
 \begin{itemize}
-\item their cooled nucleons, which are propagated with the proton runs;
-\item the emitted photons.
+\item their cooled nucleons, from the cascade tables of Sec.~\ref{sec:emission}, which are propagated with the proton runs;
+\item the emitted photons, including those from $\pi^0$ decay.
 \end{itemize}
 
 All photons, cosmogenic and emitted, are attenuated with optical-depth tables that I computed with the exact threshold of Eq.~(\ref{eq:pair}). The tables use the CMB, the radio background of Protheroe and Biermann~\cite{ProtheroeBiermann1996} and the EBL~\cite{Gilmore2012}.
@@ -239,7 +307,7 @@ For all ten compositions, the photon-limited bounds weaken by 0.5--0.7\,dex when
 
 I then tested whether the source models reproduce the Auger spectrum without the lattice term. The test is the Poisson deviance above $10^{19.5}$\,eV, with rejection at $p<0.003$; this criterion was fixed in advance. The reference model fails for pure protons, helium and iron ($p = 0.0002$, $0.0004$ and $0.0001$): it falls too slowly through the flux suppression.
 
-15 of the 63 scanned pure-proton models pass. Restricting to these gives $a\lesssim 10^{-2.2}\,\lP$ for the best-fitting one (range $10^{-3.7}$ to $10^{-2.0}$), within 0.2\,dex of the proton floor of Sec.~\ref{sec:floor}. For pure iron only one model passes, and its bound equals the floor. The single-species results are therefore conditional on a composition. The strongest of them are also conditional on source models that do not fit the data.
+15 of the 63 scanned pure-proton models pass. With the emission cascade of Sec.~\ref{sec:emission}, restricting to these gives $a\lesssim 10^{-2.1}\,\lP$ for the best-fitting one (range $10^{-3.6}$ to $10^{-1.9}$), close to the proton floor of Sec.~\ref{sec:floor}. For pure iron only one model passes, and its bound equals the floor ($\log_{10}(a/\lP) < +1.4$). The single-species results are therefore conditional on a composition. The strongest of them are also conditional on source models that do not fit the data. The comparison of pair-production thresholds in Fig.~\ref{fig:pair} was made with the fixed-fraction emission of the earlier analysis; it concerns photon attenuation, which the emission model does not change.
 
 \begin{figure}[t]
 \centering
@@ -278,31 +346,56 @@ Without the lattice term, EPOS-LHC gives:
 The Auger combined fit, which uses full $\Xmax$ distributions and different propagation inputs, found $\gamma = 0.96$ and $\log_{10}(R/\mathrm{V}) = 18.68$, with a composition dominated by He and N~\cite{Auger2017combined}. Sibyll~2.1 and QGSJetII-04 fit worse in my analysis ($D = 84.3$ and $145.8$), in the same order as in Ref.~\cite{Auger2017combined}.
 
 \subsection{Results}
-No lattice term improves the fit in any configuration. Table~\ref{tab:mixed} and Fig.~\ref{fig:mixed} give the profiles. For EPOS-LHC:
+No lattice term lowers the deviance by more than 0.04 in any configuration. Table~\ref{tab:mixed} and Fig.~\ref{fig:mixed} give the profiles. For EPOS-LHC with the emission model of Sec.~\ref{sec:emission}:
 \begin{itemize}
-\item $\Delta(-2\ln L)$ stays at or below 0.2 up to $\log_{10}(a/\lP) = -1.0$;
-\item it reaches 2.15 at $-0.5$ and 5.19 at $-0.4$;
-\item it exceeds 9 at all larger values.
+\item $\Delta(-2\ln L)$ stays below 1 up to $\log_{10}(a/\lP) = -0.8$;
+\item it is 2.41 at $-0.5$, 2.79 at $-0.4$ and 6.63 at $-0.3$;
+\item it is at least 8.6 at all larger values.
 \end{itemize}
-This gives $a\lesssim10^{-0.4}\,\lP$, with an interpolated crossing at $-0.44$.
+This gives $a\lesssim10^{-0.37}\,\lP$ (interpolated crossing); on the grid, $\log_{10}(a/\lP) = -0.3$ and every larger value are excluded.
 
-The mechanism is as follows. As $a$ grows, the observed nucleons above the $N\to N\gamma$ threshold must be replaced by lighter, harder source components with lower cutoffs. These components no longer reproduce the rise of $\langle\Xmax\rangle$ with energy.
+The mechanism is as follows. As $a$ grows, the observed nucleons above the $N\to N\gamma$ threshold must be replaced by lighter, harder source components with lower cutoffs. At $\log_{10}(a/\lP) = -0.3$ the best fit injects helium and nitrogen (fractions 0.67 and 0.31 at 1\,EeV) and no protons. Relative to the fit without a lattice term, the spectrum deviance rises by 7.0 and the $\langle\Xmax\rangle$ deviance by 3.1, while the $\sigma(\Xmax)$ deviance falls by 3.5: without a proton component the predicted $\sigma(\Xmax)$ is smaller below $10^{19.1}$\,eV, closer to the data (Fig.~\ref{fig:mixed}d). The exclusion therefore comes from the spectrum and $\langle\Xmax\rangle$.
 
 \begin{table}[t]
 \centering
-\caption{Mixed-composition fit. $D_{\rm LI}$: deviance without the lattice term; $p$: $\chi^2$ probability for the stated degrees of freedom; last column: $\log_{10}(a/\lP)$ at which $\Delta(-2\ln L) = 3.84$. Bounds from configurations with $p<0.001$ are conditional on a model that does not describe the data.}
+\caption{Mixed-composition fit with the main emission model. $D_{\rm LI}$: deviance without the lattice term; $p$: $\chi^2$ probability for the stated degrees of freedom; crossing: $\log_{10}(a/\lP)$ at which $\Delta(-2\ln L) = 3.84$. The last column gives the crossing with fixed-fraction emission (earlier version of this analysis). Bounds from configurations with $p<0.001$ are conditional on a model that does not describe the data.}
 \label{tab:mixed}
-\begin{tabular}{lccc}
+\begin{tabular}{lcccc}
 \toprule
-configuration & $D_{\rm LI}$ / ndf & $p$ & crossing \\
+configuration & $D_{\rm LI}$ / ndf & $p$ & crossing & fixed $y^*$ \\
 \midrule
-EPOS-LHC (primary) & 43.4 / 27 & 0.024 & $-0.44$ \\
-EPOS-LHC, fit from $10^{19.0}$\,eV & 30.8 / 16 & 0.014 & $-0.37$ \\
-EPOS-LHC, $\langle\Xmax\rangle$ only & 23.0 / 18 & 0.19 & $-0.82$ \\
-EPOS-LHC, $\Xmax$ data $-1\sigma_{\rm sys}$ & 33.9 / 27 & 0.17 & $-0.39$ \\
-EPOS-LHC, $\Xmax$ data $+1\sigma_{\rm sys}$ & 69.7 / 27 & $<0.001$ & $-0.87$ \\
-Sibyll 2.1 & 84.3 / 27 & $<0.001$ & $-0.93$ \\
-QGSJetII-04 & 145.8 / 27 & $<0.001$ & $-0.95$ \\
+EPOS-LHC (primary) & 43.4 / 27 & 0.024 & $-0.37$ & $-0.44$ \\
+EPOS-LHC, fit from $10^{19.0}$\,eV & 30.8 / 16 & 0.014 & $-0.03$ & $-0.37$ \\
+EPOS-LHC, $\langle\Xmax\rangle$ only & 23.0 / 18 & 0.19 & $-0.65$ & $-0.82$ \\
+EPOS-LHC, $\Xmax$ data $-1\sigma_{\rm sys}$ & 33.9 / 27 & 0.17 & $-0.29$ & $-0.39$ \\
+EPOS-LHC, $\Xmax$ data $+1\sigma_{\rm sys}$ & 69.7 / 27 & $<0.001$ & $-0.84$ & $-0.87$ \\
+Sibyll 2.1 & 84.3 / 27 & $<0.001$ & $-0.88$ & $-0.93$ \\
+QGSJetII-04 & 145.8 / 27 & $<0.001$ & $-0.88$ & $-0.95$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Dependence on the emission model.} Table~\ref{tab:emission} lists the EPOS-LHC bound for the emission models of Table~\ref{tab:cool} and for variations of the inelastic channel. The models differ in the final nucleon energies and in the photons they produce, and the bound responds to both. Within the physically motivated models (Sachs elastic, with or without the inelastic channel and its variations) the bound lies between $-0.37$ and $-0.36$. A point-like nucleon would strengthen it to $-0.50$, but at the momentum transfers of Sec.~\ref{sec:emission} the nucleon is not point-like. The crossing moves in steps because, for every cascade model except the point-like one, $\Delta(-2\ln L)$ rises steeply between the grid points $-0.4$ and $-0.2$, and small changes in the cooled spectra move the interpolated crossing within that interval.
+
+\begin{table}[t]
+\centering
+\caption{EPOS-LHC bound for different emission models. ``Cooled to threshold'' moves each nucleon to $E_{\rm th}$ and gives the rest to one photon.}
+\label{tab:emission}
+\begin{tabular}{lc}
+\toprule
+emission model & crossing \\
+\midrule
+fixed fraction $y^*$ per emission (earlier analysis) & $-0.444$ \\
+cooled to threshold & $-0.381$ \\
+cascade, point-like nucleon & $-0.500$ \\
+cascade, dipole elastic ($G_D^2$) & $-0.295$ \\
+cascade, $G_D^4$ elastic & $-0.310$ \\
+cascade, Sachs elastic (BBBA05) & $-0.357$ \\
+\textbf{cascade, Sachs elastic + inelastic (main)} & $\mathbf{-0.373}$ \\
+\quad inelastic rate $\times2$ & $-0.373$ \\
+\quad inelastic rate $\times0.5$ & $-0.373$ \\
+\quad leading nucleon at its maximum fraction & $-0.373$ \\
+\quad leading-nucleon fraction flat at all $W$ & $-0.372$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -310,15 +403,19 @@ QGSJetII-04 & 145.8 / 27 & $<0.001$ & $-0.95$ \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{paper_fig3_mixed_fit.png}
-\caption{Mixed-composition fit.
-(a) $\Delta(-2\ln L)$ versus grain size for three hadronic models and four EPOS-LHC variants (grey).
-(b) Spectrum for the best fit without the lattice term (with its species contributions), and for the best fits at $\log_{10}(a/\lP) = -0.4$ and at $0$.
-(c, d) $\langle\Xmax\rangle$ and $\sigma(\Xmax)$ for the same fits (EPOS-LHC).}
+\caption{Mixed-composition fit with the main emission model.
+(a) $\Delta(-2\ln L)$ versus grain size for three hadronic models and four EPOS-LHC variants (grey: fit from $10^{19.0}$\,eV, $\langle\Xmax\rangle$ only, $\Xmax$ shifted by $\pm1\sigma_{\rm sys}$).
+(b) Spectrum (events per 0.1-dex bin) for the best fit without the lattice term, with its species contributions, and for the best fits at $\log_{10}(a/\lP) = -0.3$ and at $0$.
+(c, d) $\langle\Xmax\rangle$ and $\sigma(\Xmax)$ for the same fits (EPOS-LHC), with statistical errors. (e) Mean $\ln A$ at Earth.}
 \label{fig:mixed}
 \end{figure}
 
 \subsection{Checks}
-\emph{Grid resolution.} The coarse grid alone ($\gamma$ in steps of 0.5, $\log_{10} R$ in steps of 0.1) gave a crossing at $-0.77$; the refined grid moved it to $-0.44$. Above the bound, some best fits lie on the grid boundary; for these $\Delta\ge9.1$. The exclusion there therefore assumes $\gamma\ge-1.5$. Reference~\cite{Auger2017combined} scanned the same lower limit ($-1.5\le\gamma\le2.5$), and its Sibyll~2.1 best fit lies at that edge ($\gamma = -1.50$, Table~5 of Ref.~\cite{Auger2017combined}).
+\emph{Grid resolution.} With fixed-fraction emission, the coarse grid alone ($\gamma$ in steps of 0.5, $\log_{10} R$ in steps of 0.1) gave a crossing at $-0.77$, and the refined grid moved it to $-0.44$. All results in this paper use the refined grid. Above the bound, some best fits lie on the grid boundary; for these $\Delta\ge8.6$. The exclusion there therefore assumes $\gamma\ge-1.5$. Reference~\cite{Auger2017combined} scanned the same lower limit ($-1.5\le\gamma\le2.5$), and its Sibyll~2.1 best fit lies at that edge ($\gamma = -1.50$, Table~5 of Ref.~\cite{Auger2017combined}).
+
+\emph{Energy scale of $\Xmax$.} The fit uses the statistical $\Xmax$ errors and treats the energy scale as a nuisance parameter, but not the systematic uncertainty of the $\Xmax$ scale. I added it as a nuisance parameter $s_X$, shifting $\langle\Xmax\rangle$ by $s_X\sigma_{\rm sys}$ with a Gaussian penalty $s_X^2$, profiled over $s_X\in\{-2,-1.5,-1,-0.5,0,0.5,1\}$. Without a lattice term the best value is $s_X = -1$, and $D$ falls from 43.4 to 34.9. The profiled crossing is $-0.28$. The fits with $\Xmax$ shifted by $\pm1\sigma_{\rm sys}$ (Table~\ref{tab:mixed}) bracket this.
+
+\emph{Fit from $10^{19.0}$\,eV.} This variant gives the weakest bound among acceptable fits, $-0.03$ (Table~\ref{tab:mixed}). Its profile stays below $\Delta = 1.2$ up to $\log_{10}(a/\lP) = -0.1$ and has no minimum below the value without a lattice term. It is weak because it drops the spectrum bins below $10^{19}$\,eV, which constrain the lighter, harder components that replace the cooled nucleons. At $\log_{10}(a/\lP) = 0$ it excludes the lattice through both the spectrum ($+2.5$) and $\langle\Xmax\rangle$ ($+4.0$).
 
 \emph{Expected bound and threshold calibration.} I generated pseudo-datasets with the same bins and errors as the real fit:
 \begin{itemize}
@@ -327,49 +424,48 @@ QGSJetII-04 & 145.8 / 27 & $<0.001$ & $-0.95$ \\
 \end{itemize}
 Each pseudo-dataset was refitted with the same objective and photon penalty at $\log_{10}(a/\lP)$ from $-1.5$ to $+0.5$ in steps of 0.1, and without the lattice term.
 
-\emph{Model set.} The real-data fit uses 2625 combinations of source model and energy scale (875 source models $\times$ 3 energy scales) at each of the 22 grain-size settings considered here (21 lattice values plus no lattice term), $22\times2625 = 57\,750$ in total. For the pseudo-data, each grain size was refitted only over the combinations whose real-data deviance lay within 50 of the real-data minimum at that grain size. That is 5885 combinations in total over the 22 settings, about 10\% of the 57\,750 (on average 268 per setting). By construction this set contains the real-data best fit at every grain size, so it reproduces the observed profile and crossing ($-0.44$). To check that it is complete, I refitted 20 pseudo-datasets per truth (80 in total) with all 2625 combinations per grain size. The deviances agree with the reduced set to $4\times10^{-12}$ at every grain size. A narrower set (real-data deviance within 10, 806 combinations), used in a first pass, missed the best source model in some pseudo-datasets. It left the median expected crossing unchanged but shifted some individual crossings by up to 0.9 and the false-exclusion rates by up to 2 percentage points. I quote only the results with the wider set.
+\emph{Model set.} The real-data fit uses 2625 combinations of source model and energy scale (875 source models $\times$ 3 energy scales) at each of the 22 grain-size settings (21 lattice values plus no lattice term), $22\times2625 = 57\,750$ in total. For the pseudo-data, each grain size was refitted only over the combinations whose real-data deviance lay within 50 of the real-data minimum at that grain size: 6623 combinations in total. By construction this set contains the real-data best fit at every grain size, so it reproduces the observed profile and crossing. In an earlier version of the analysis (fixed-fraction emission) I checked this set on 80 pseudo-datasets against refits with all 2625 combinations per grain size; the deviances agreed to $4\times10^{-12}$. A narrower set (real-data deviance within 10) missed the best source model in some pseudo-datasets and is not used.
 
-\emph{Optimiser.} The pseudo-data fits ran on a GPU (NVIDIA RTX 3070 Ti, double precision). All fits were batched, and each fit used damped Newton steps in the five log-normalisations with exact Hessians. The start, bounds and five restarts are the same as in the CPU fitter (L-BFGS-B) used for the real data. Validation against the CPU fitter:
-\begin{itemize}
-\item \emph{Real data, all 5885 combinations.} The GPU fit is never worse; the profile agrees to $10^{-4}$.
-\item \emph{800 pseudo-datasets with the 806-combination set.} The GPU fit is never worse; the crossings agree to $2\times10^{-4}$.
-\end{itemize}
+\emph{Optimiser.} The pseudo-data fits ran on a GPU (NVIDIA RTX 3070 Ti, double precision). All fits were batched, and each fit used damped Newton steps in the five log-normalisations with exact Hessians. The start, bounds and five restarts are the same as in the CPU fitter (L-BFGS-B) used for the real data. For the main emission model, the GPU fit of the real data over all 57\,750 combinations reproduces the CPU profile to better than $10^{-4}$. In the earlier version, 800 pseudo-datasets refitted on both gave crossings that agree to $2\times10^{-4}$.
 
 Two sets of pseudo-data were used (Fig.~\ref{fig:toys}):
 \begin{enumerate}
-\item \emph{No lattice in the data.} 200 pseudo-datasets drawn from the best fit without the lattice term. The expected crossing has median $-0.54$, a 68\% range from $-0.66$ to $-0.46$, and a 95\% range from $-0.84$ to $+0.10$. The observed crossing, $-0.44$, lies at the 87th percentile: about one standard deviation weaker than the median, and consistent with the expectation. Six of the 200 pseudo-datasets (3\%) cross above $-0.2$. In three of these the profile has a second minimum near $\log_{10}(a/\lP)\approx+0.2$ to $+0.3$, at a similar position to the dip in the real-data profile; in one of them it is the overall minimum, although the data contain no lattice term. In the other three, $\Delta$ rises only slowly with $a$.
-\item \emph{Lattice in the data.} 200 pseudo-datasets each, drawn from the best fits at $\log_{10}(a_0/\lP) = -0.5$, $-0.4$ and $-0.3$. For each I computed $t = D(a_0) - \min_a D(a)$ and the one-sided statistic $q$, which equals $t$ if the best-fit grain size is at or below $a_0$ and 0 otherwise. Table~\ref{tab:toys} gives how often each reaches 3.84; this should be 5\% if 3.84 is the correct 95\% threshold.
+\item \emph{No lattice in the data.} 800 pseudo-datasets drawn from the best fit without the lattice term. The expected crossing has median $-0.44$, a 68\% range from $-0.56$ to $-0.30$, and a 95\% range from $-0.68$ to $+0.29$. The observed crossing, -0.37, lies at the 71st percentile.
+\item \emph{Lattice in the data.} 800 pseudo-datasets each, drawn from the best fits at $\log_{10}(a_0/\lP) = -0.5$, $-0.4$, $-0.3$ and $-0.2$. For each I computed $t = D(a_0) - \min_a D(a)$ and the one-sided statistic $q$, which equals $t$ if the best-fit grain size is at or below $a_0$ and 0 otherwise. Table~\ref{tab:toys} gives how often each reaches 3.84; this should be 5\% if 3.84 is the correct 95\% threshold. Two further sets of 300 pseudo-datasets at $a_0 = -0.3$ were drawn from other acceptable source models at that grain size (energy scale 1 instead of 1.14; and $\gamma = 0.5$, $\log_{10}R = 18.65$), to test how much the calibration depends on the nuisance parameters of the truth.
 \end{enumerate}
 
 \begin{table}[t]
 \centering
-\caption{Threshold calibration with pseudo-data containing a lattice at $a_0$ (200 datasets each). Rates are fractions of datasets with $t\ge3.84$ or $q\ge3.84$ (binomial errors); $t_{95}$, $q_{95}$ are 95th percentiles (bootstrap 68\% intervals). The observed $\Delta$ is from the real data.}
+\caption{Threshold calibration with pseudo-data containing a lattice at $a_0$. Rates are fractions of datasets with $t\ge3.84$ or $q\ge3.84$ (binomial errors); $t_{95}$, $q_{95}$ are 95th percentiles. The observed $\Delta$ is from the real data. Rows marked ``alt.'' use other source models as the truth.}
 \label{tab:toys}
-\begin{tabular}{cccccc}
+\begin{tabular}{lccccc}
 \toprule
-$\log_{10}(a_0/\lP)$ & $P(t\ge3.84)$ & $t_{95}$ & $P(q\ge3.84)$ & $q_{95}$ & observed $\Delta$ \\
+$\log_{10}(a_0/\lP)$ & $n$ & $P(t\ge3.84)$ & $t_{95}$ & $P(q\ge3.84)$ & observed $\Delta$ \\
 \midrule
-$-0.5$ & $7.5\pm1.9\%$ & 4.29 [3.95, 4.49] & $7.5\pm1.9\%$ & 4.29 [3.87, 4.49] & 2.15 \\
-$-0.4$ & $5.0\pm1.5\%$ & 3.64 [3.12, 4.63] & $4.5\pm1.5\%$ & 3.31 [3.11, 4.24] & 5.19 \\
-$-0.3$ & $3.0\pm1.2\%$ & 2.74 [2.04, 3.65] & $1.0\pm0.7\%$ & 1.19 [0.68, 1.55] & 11.27 \\
+$-0.5$ & 800 & $2.4\pm0.5\%$ & 2.82 & $2.4\%$ & 2.41 \\
+$-0.4$ & 800 & $4.2\pm0.7\%$ & 3.64 & $3.9\%$ & 2.79 \\
+$-0.3$ & 800 & $4.0\pm0.7\%$ & 3.69 & $3.8\%$ & 6.63 \\
+$-0.2$ & 800 & $7.2\pm0.9\%$ & 4.81 & $7.1\%$ & 10.38 \\
+$-0.3$ alt.\ (energy scale 1) & 300 & $8.7\pm1.6\%$ & 5.05 & $7.3\%$ & 6.63 \\
+$-0.3$ alt.\ ($\gamma=0.5$) & 300 & $2.0\pm0.8\%$ & 2.78 & $1.0\%$ & 6.63 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Near the bound, the threshold 3.84 gives false exclusions in 4.5--7.5\% of cases instead of 5\%, so the asymptotic value is approximately right. With the calibrated thresholds of Table~\ref{tab:toys} at $-0.5$ and $-0.4$ (3.31 to 4.29), the interpolated crossing moves between $-0.46$ and $-0.43$. In every case $\log_{10}(a/\lP) = -0.4$ remains excluded on the grid.
+Near the bound the threshold 3.84 gives false exclusions in 4.0\% ($a_0=-0.3$) and 4.2\% ($a_0=-0.4$) of cases, and in 2.4--7.2\% over the four hypotheses, so the asymptotic value is approximately right. With the calibrated thresholds $t_{95}$ at the tested grain sizes (3.64 at $-0.4$, 3.69 at $-0.3$) the interpolated crossing is $-0.38$; over all four hypotheses ($t_{95} = 2.82$--4.81) it lies between $-0.40$ and $-0.35$. The calibration depends on the nuisance parameters of the truth: with the two alternative source models at $a_0=-0.3$, $t_{95}$ is 5.05 and 2.78, which would place the crossing at $-0.34$ and $-0.40$. In every case $\log_{10}(a/\lP) = -0.3$ remains excluded (observed $\Delta = 6.63$) and $-0.4$ allowed.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{paper_fig4_toys.png}
-\caption{Simulated-data checks of the mixed-composition fit (EPOS-LHC).
-(a) Crossing of $\Delta = 3.84$ for 200 pseudo-datasets without a lattice term, with the observed crossing.
+\caption{Simulated-data checks of the mixed-composition fit (EPOS-LHC, main emission model).
+(a) Crossing of $\Delta = 3.84$ for 800 pseudo-datasets without a lattice term, with the observed crossing.
 (b) Fraction of pseudo-datasets generated with a lattice at $a_0$ whose $t = D(a_0)-\min_a D(a)$ exceeds a given value. The dotted lines mark $t = 3.84$ and a fraction of 5\%.}
 \label{fig:toys}
 \end{figure}
 
-\emph{Secondary minimum.} The real-data profile has a local minimum at $\log_{10}(a/\lP) = +0.3$ ($\Delta = 9.1$, excluded; Fig.~\ref{fig:mixed}a). Secondary minima at $+0.2$ to $+0.3$ also occur in three of the 200 pseudo-datasets generated without a lattice term (Fig.~\ref{fig:toys}a), in one as the overall minimum. The dip is therefore a feature that the fit produces without any lattice in the data, and its presence in the real profile should not be read as a hint of a signal.
+\emph{Secondary minimum.} The real-data profile has a local minimum at $\log_{10}(a/\lP) = +0.3$ ($\Delta = 8.6$, excluded; Fig.~\ref{fig:mixed}a). In the earlier calibration, secondary minima at $+0.2$ to $+0.3$ also occurred in 3 of 200 pseudo-datasets generated without a lattice term, in one as the overall minimum. The dip is therefore a feature that the fit produces without any lattice in the data, and should not be read as a hint of a signal.
 
-\emph{Sensitivity near $a\approx\lP$.} An earlier noiseless test on the coarse grid alone (66 source models, $s=1$) gave an expected crossing between $-1.0$ and $-0.7$, consistent with the coarse-grid observed value, $-0.77$. With noiseless data generated at $\log_{10}(a/\lP)=0$ on that grid, the minimum is recovered at 0, but the fit without the lattice term is only 1.9 worse. With this much freedom in the sources, the data can exclude a lattice of that size when none is present, but could not establish one if it were present.
+\emph{Sensitivity near $a\approx\lP$.} An earlier noiseless test on the coarse grid alone (66 source models, $s=1$, fixed-fraction emission) recovered the minimum at $\log_{10}(a/\lP) = 0$ from noiseless data generated there, but the fit without the lattice term was only 1.9 worse. With this much freedom in the sources, the data can exclude a lattice of that size when none is present, but could not establish one if it were present.
 
 \emph{Numerical accuracy.} The arrival spectra and $\ln A$ moments used in the fit agree with direct per-event computations:
 \begin{itemize}
@@ -377,6 +473,7 @@ Near the bound, the threshold 3.84 gives false exclusions in 4.5--7.5\% of cases
 \item to $\le1.7\%$ in 0.1-dex bins with the lattice term;
 \item to $\le0.002$ in $\langle\ln A\rangle$ and ${\rm Var}(\ln A)$.
 \end{itemize}
+The cooling tables were checked against an independent Monte Carlo of the cascade: mean final energies agree within the Monte Carlo errors (pulls $+1.3$ and $-0.6$ at $P = 10$ and 30, from 7500 cascades each), and doubling the number of samples per grid point from 500 to 2000 changes them by at most $7\times10^{-4}$. These checks used the dipole elastic model; the same code computes the main model. The $\pi^0$ share, the pion channel and the photon yield have small effects: with the dipole elastic model, switching off pion emission or varying its $\pi^0$ share from 0 to 1 changes the profile by less than $10^{-5}$, and halving the predicted photon flux in the penalty moves the crossing by 0.002 (doubling it by 0.08).
 
 \section{Discussion}
 \label{sec:discussion}
@@ -384,8 +481,8 @@ Near the bound, the threshold 3.84 gives false exclusions in 4.5--7.5\% of cases
 The results in Fig.~\ref{fig:summary} are ordered by assumption rather than by strength:
 \begin{enumerate}
 \item The floor of Sec.~\ref{sec:floor} uses only the existence of the highest-energy events and an upper limit on their mass number.
-\item The mixed-composition fit adds a source model, a hadronic interaction model and the full lattice treatment. It improves on the composition-free floor by 1.9\,dex without fixing a composition.
-\item Pure-proton bounds are about 2\,dex stronger again, but rely on a composition that the $\Xmax$ data do not favour at the highest energies.
+\item The mixed-composition fit adds a source model, a hadronic interaction model, an emission model and the full lattice treatment. It improves on the composition-free floor by about 1.9\,dex without fixing a composition.
+\item Pure-proton bounds are about 1.7\,dex stronger again, but rely on a composition that the $\Xmax$ data do not favour at the highest energies.
 \end{enumerate}
 
 
@@ -401,19 +498,20 @@ Both translations hold only under their assumption of a subdominant proton compo
 
 The main limitations are the following.
 \begin{itemize}
-\item \emph{Coefficients.} The $S_X$ values are those of Ref.~\cite{GM2004} at $10^{11}$\,GeV, without an error analysis. The photon results depend on $S_\gamma - S_e$ and on equal lattice coefficients for fermions and bosons.
-\item \emph{Emission.} Emission is treated as instantaneous and at threshold. The near-threshold rate that underlies the sharp-threshold assumption is not computed, and nuclei are treated by superposition.
+\item \emph{Coefficients.} The $S_X$ values are those of Ref.~\cite{GM2004} at $10^{11}$\,GeV, without an error analysis. The photon results depend on $S_\gamma - S_e$ and on equal lattice coefficients for fermions and bosons. The excited hadronic states are given the nucleon's coefficient.
+\item \emph{Emission.} The rates are tree-level and collinear, with the lattice entering only through the dispersion relations. The hadronic tensor is evaluated at the photon's off-shellness, ignoring the nucleon's own, which changes the elastic rate by at most 7\%. The structure functions above $W = 3$\,GeV and above $Q^2 = 10$\,GeV$^2$ are extrapolations, and the hadronic final state is modelled simply; Table~\ref{tab:emission} gives the effect of varying it. Nuclei are treated by superposition, and coherent emission by a nucleus is not modelled.
 \item \emph{Pair production.} The pair-production cross section above threshold is a prescription.
 \item \emph{Mixed fit.} $\Xmax$ enters through moments and a parametrisation; the EPOS-LHC parameters date from 2013, and Sibyll~2.1 is a pre-LHC model. The source model is a single population, without evolution or magnetic fields.
-\item \emph{Statistics.} The 3.84 threshold is calibrated with pseudo-data only for EPOS-LHC, at three grain sizes, with 200 pseudo-datasets each. The model set used to refit the pseudo-data was checked for completeness on 80 of the 800 pseudo-datasets (Sec.~\ref{sec:mixed}). The calibration does not cover systematic uncertainties beyond the energy scale, which is profiled.
+\item \emph{Statistics.} The 3.84 threshold is calibrated with pseudo-data only for EPOS-LHC. The model set used to refit the pseudo-data was checked for completeness only in the earlier version of the analysis. The calibration does not cover systematic uncertainties beyond the energy scale, which is profiled; the $\Xmax$ scale is treated separately (Sec.~\ref{sec:mixed}).
 \item \emph{Exclusion, not detection.} With this much freedom in the source model, the data can exclude a lattice near $a\approx\lP$ when none is present, but could not establish one if it were present (Sec.~\ref{sec:mixed}).
 \end{itemize}
 
 \section{Conclusions}
-For a nearest-neighbour lattice whose dispersion is inherited by composite particles through their partons, the photon-producing channels $N\to N\gamma$ and $N\to Ne^+e^-$ open first. Their threshold scales as $(a/\lP)^{-1/2}$ and equals $10^{19.04}$\,eV at $a = \lP$. My conclusions are:
+For a nearest-neighbour lattice whose dispersion is inherited by composite particles through their partons, the photon-producing channels $N\to N\gamma$ and $N\to Ne^+e^-$ open first. Their threshold scales as $(a/\lP)^{-1/2}$ and equals $10^{19.04}$\,eV at $a = \lP$. Above about twice that energy, inelastic emission $N\to X\gamma$ dominates. My conclusions are:
 \begin{itemize}
 \item The six (exposure-corrected) Auger events in the highest non-empty bin, $10^{20.1}$ to $10^{20.2}$\,eV, bound the grain size to $a\lesssim10^{1.5}\,\lP$ for any composition up to iron.
-\item A mixed-composition fit to the Auger spectrum and $\Xmax$ moments with explicit propagation gives $a\lesssim10^{-0.4}\,\lP$ for EPOS-LHC, and $10^{-0.8}$ to $10^{-0.4}\,\lP$ across variants with acceptable fits. The data show no preference for a lattice term. Pseudo-data confirm that the bound is close to the expected sensitivity, and that the 3.84 threshold corresponds to approximately 95\% confidence near the bound.
+\item A mixed-composition fit to the Auger spectrum and $\Xmax$ moments, with explicit propagation and the emission cascade at the sources, gives $a\lesssim10^{-0.37}\,\lP$ for EPOS-LHC ($10^{-0.40}$ to $10^{-0.34}\,\lP$ with calibrated thresholds), and $10^{-0.65}$ to $10^{-0.03}\,\lP$ across variants with acceptable fits. The data show no significant preference for a lattice term. Pseudo-data show that the bound is consistent with the expected sensitivity (median $10^{-0.44}\,\lP$ without a lattice term) and that the 3.84 threshold corresponds to approximately 95\% confidence near the bound.
+\item The bound depends on how nucleons lose energy above threshold. With measured form factors and structure functions it lies between $10^{-0.37}$ and $10^{-0.36}\,\lP$; a fixed emission fraction or point-like nucleons give different values.
 \item Stronger bounds, below $10^{-2}\,\lP$, require pure-proton compositions.
 \item Photon-based bounds should use the asymmetric kinematic threshold of pair production; the symmetric split overstates them by 0.5--0.7\,dex.
 \end{itemize}
@@ -422,7 +520,7 @@ For a nearest-neighbour lattice whose dispersion is inherited by composite parti
 Code, calculations and text were developed with substantial assistance from an AI system (Claude, Anthropic). The author reviewed the work and takes responsibility for its content.
 
 \section*{Code and data availability}
-All code, input tables, intermediate results and a change log are in the repository \url{https://github.com/rdnjm/substrate-gravity-tests}, directory \texttt{07\_lorentz\_bounds/crpropa/}, including self-tests that run without CRPropa. The pseudo-data calibration uses \texttt{12\_toys.py} (CPU) and \texttt{14\_gpu\_fit.py} (GPU), with \texttt{13\_toys\_analyse.py} for the summary statistics. Result files too large for the repository, including the fit grid \texttt{fits\_union\_EPOS.csv.gz} and the source-model combinations refitted to pseudo-data, \texttt{combos\_d50.npz}, are archived on Zenodo, \href{https://doi.org/10.5281/zenodo.24983326}{doi:10.5281/zenodo.24983326}.
+All code, input tables, intermediate results and a change log are in the repository \url{https://github.com/rdnjm/substrate-gravity-tests}, directory \texttt{07\_lorentz\_bounds/crpropa/}, including self-tests that run without CRPropa. The emission rates and cooling tables are in \texttt{vc\_cool.py}, \texttt{vc\_cool2.py}, \texttt{vc\_cool3.py}, \texttt{vc\_inel.py} and \texttt{vc\_pion\_pair.py}; the Christy--Bosted tables were generated with the authors' code \texttt{F1F209.f}. The pseudo-data calibration uses \texttt{12\_toys.py} (CPU) and \texttt{14\_gpu\_fit.py} (GPU), with \texttt{13\_toys\_analyse.py} for the summary statistics. Result files too large for the repository, including the fit grid \texttt{fits\_union\_EPOS.csv.gz} and the source-model combinations refitted to pseudo-data, \texttt{combos\_d50.npz}, are archived on Zenodo, \href{https://doi.org/10.5281/zenodo.24983326}{doi:10.5281/zenodo.24983326}.
 
 \begin{thebibliography}{99}
 \bibitem{GM2004} O.~Gagnon and G.~D.~Moore, ``Limits on Lorentz violation from the highest energy cosmic rays,'' Phys.\ Rev.\ D \textbf{70}, 065002 (2004), arXiv:hep-ph/0404196.
@@ -440,6 +538,14 @@ All code, input tables, intermediate results and a change log are in the reposit
 \bibitem{GalaverniSigl2008} M.~Galaverni and G.~Sigl, ``Lorentz violation for photons and ultrahigh-energy cosmic rays,'' Phys.\ Rev.\ Lett.\ \textbf{100}, 021102 (2008), doi:10.1103/PhysRevLett.100.021102.
 \bibitem{Gilmore2012} R.~C.~Gilmore, R.~S.~Somerville, J.~R.~Primack and A.~Dom\'inguez, ``Semi-analytic modelling of the extragalactic background light and consequences for extragalactic gamma-ray spectra,'' Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{422}, 3189 (2012).
 \bibitem{ProtheroeBiermann1996} R.~J.~Protheroe and P.~L.~Biermann, ``A new estimate of the extragalactic radio background and implications for ultra-high-energy $\gamma$-ray propagation,'' Astropart.\ Phys.\ \textbf{6}, 45 (1996).
+\bibitem{Budnev1975} V.~M.~Budnev, I.~F.~Ginzburg, G.~V.~Meledin and V.~G.~Serbo, ``The two-photon particle production mechanism. Physical problems. Applications. Equivalent photon approximation,'' Phys.\ Rep.\ \textbf{15}, 181 (1975), doi:10.1016/0370-1573(75)90009-5.
+\bibitem{Luszczak2016} M.~Luszczak, W.~Sch\"afer and A.~Szczurek, ``Two-photon dilepton production in proton-proton collisions: two alternative approaches,'' Phys.\ Rev.\ D \textbf{93}, 074018 (2016), arXiv:1510.00294.
+\bibitem{BBBA05} R.~Bradford, A.~Bodek, H.~Budd and J.~Arrington, ``A new parameterization of the nucleon elastic form factors,'' Nucl.\ Phys.\ B Proc.\ Suppl.\ \textbf{159}, 127 (2006), arXiv:hep-ex/0602017.
+\bibitem{ChristyBosted2010} M.~E.~Christy and P.~E.~Bosted, ``Empirical fit to precision inclusive electron-proton cross sections in the resonance region,'' Phys.\ Rev.\ C \textbf{81}, 055213 (2010), arXiv:0712.3731.
+\bibitem{BostedChristy2008} P.~E.~Bosted and M.~E.~Christy, ``Empirical fit to inelastic electron-deuteron and electron-neutron resonance region transverse cross sections,'' Phys.\ Rev.\ C \textbf{77}, 065206 (2008), arXiv:0711.0159.
+\bibitem{ALLM97} H.~Abramowicz and A.~Levy, ``The ALLM parameterization of $\sigma_{\rm tot}(\gamma^*p)$ -- an update,'' arXiv:hep-ph/9712415 (1997).
+\bibitem{Pavan1999} M.~M.~Pavan, R.~A.~Arndt, I.~I.~Strakovsky and R.~L.~Workman, ``Determination of the pion-nucleon coupling constant in the VPI/GW pion-nucleon elastic scattering partial wave and dispersion relation analysis,'' Phys.\ Scripta T\textbf{87}, 65 (2000), arXiv:nucl-th/9910040.
+\bibitem{Bernard2002} V.~Bernard, L.~Elouadrhiri and U.-G.~Mei\ss{}ner, ``Axial structure of the nucleon,'' J.\ Phys.\ G \textbf{28}, R1 (2002), arXiv:hep-ph/0107088.
 \end{thebibliography}
 
 \end{document}

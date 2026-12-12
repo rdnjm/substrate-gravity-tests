@@ -1,0 +1,12 @@
+injector built 26 s; relevant (k, model) pairs 36
+         pion_counts_frac_total  pion_counts_frac_maxbin  pion_photon_frac_max  cut31_counts_frac_total  cut31_counts_frac_maxbin  cut31_photon_frac_max
+species                                                                                                                                                 
+Fe                 2.456361e-10             4.845971e-10              1.000000                      0.0                       0.0           1.000000e+00
+He                 2.812620e-10             7.200781e-10              1.000000                      0.0                       0.0           1.000000e+00
+N                  5.034707e-10             1.031397e-09              1.000000                      0.0                       0.0           1.000000e+00
+Si                 8.527361e-10             1.540274e-09              1.000000                      0.0                       0.0           1.000000e+00
+p                  8.552107e-06             3.770536e-05              0.999198                      0.0                       0.0           1.038756e-28
+overall max: {'pion_counts_frac_total': 8.552106536868488e-06, 'pion_counts_frac_maxbin': 3.770536495223943e-05, 'pion_photon_frac_max': 1.0, 'cut31_counts_frac_total': 0.0, 'cut31_counts_frac_maxbin': 0.0, 'cut31_photon_frac_max': 1.0}
+ph_thr_EeV [10. 10. 10. 20. 20. 20. 40. 40. 40.] ph_escale [0.87719298 1.         1.14       0.87719298 1.         1.14
+ 0.87719298 1.         1.14      ]
+done 170 s

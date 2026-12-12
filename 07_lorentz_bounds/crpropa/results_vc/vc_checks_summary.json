@@ -1,0 +1,41 @@
+{
+ "near_threshold_mfp_slope": -0.5000198457219815,
+ "mfp_amplitude_m": 0.018770321402758892,
+ "intermediate_density_near_threshold_per_cascade_per_unit_x": {
+  "0.1": 1.5391428571428571,
+  "0.01": 1.5057142857142858,
+  "0.001": 1.0714285714285714
+ },
+ "tail_frac_single_wait_gt_1kpc_la-1.5": 3.5237783558245326e-41,
+ "tail_frac_single_wait_gt_1Mpc_la-1.5": 3.5237783558245324e-47,
+ "tail_frac_single_wait_gt_1kpc_la-0.3": 2.2233538339278288e-42,
+ "tail_frac_single_wait_gt_1Mpc_la-0.3": 2.2233538339278287e-48,
+ "tail_frac_single_wait_gt_1kpc_la0.5": 3.523778355824532e-43,
+ "tail_frac_single_wait_gt_1Mpc_la0.5": 3.523778355824532e-49,
+ "loss_amplitude_m": 0.02797976807585559,
+ "inj_worst_frac_r>0.001": 0.15902248813431544,
+ "inj_worst_frac_r>1": 0.018947935580251225,
+ "P_where_loss_length_exceeds_crit_x_1Mpc": {
+  "crit0.001_la-1.5": 140.09193974042086,
+  "crit0.001_la-1.0": 154.07646062742094,
+  "crit0.001_la-0.5": 154.07646062742094,
+  "crit0.001_la-0.3": 154.07646062742094,
+  "crit0.001_la0.0": 169.46700708861258,
+  "crit0.001_la0.5": 169.46700708861258,
+  "crit1_la-1.5": 248.13864082805927,
+  "crit1_la-1.0": 248.13864082805927,
+  "crit1_la-0.5": 272.986345814378,
+  "crit1_la-0.3": 272.986345814378,
+  "crit1_la0.0": 272.986345814378,
+  "crit1_la0.5": 300.3322778728336
+ },
+ "relevant_combos": 248,
+ "relevant_gamma_range": [
+  -1.5,
+  1.1
+ ],
+ "relevant_logR_range": [
+  18.2,
+  18.95
+ ]
+}

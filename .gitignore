@@ -13,5 +13,12 @@ __pycache__/
 07_lorentz_bounds/crpropa/results_followup/scan_*.csv.gz
 07_lorentz_bounds/crpropa/results_mixed/fits_union_EPOS.csv.gz
 07_lorentz_bounds/crpropa/results_toys/combos_d50.npz
+# large result files added in v13 (> 1 MB; not yet on Zenodo, see CHANGES.md P5-34)
+07_lorentz_bounds/crpropa/results_vc3/INEL_fits_union.csv.gz
+07_lorentz_bounds/crpropa/results_vc3/scan_cut_full3.csv.gz
+07_lorentz_bounds/crpropa/results_vc3/scan_std_full3.csv.gz
+07_lorentz_bounds/crpropa/results_followup_cascade/scan_cut_asym.csv.gz
+07_lorentz_bounds/crpropa/results_vc/vc_tables.npz
+07_lorentz_bounds/crpropa/results_vc3/calibration/f3_gpu_bench_real.csv.gz
 # built paper PDF (generate from paper/lattice_uhecr_draft.tex)
 paper/*.pdf

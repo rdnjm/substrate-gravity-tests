@@ -1,0 +1,57 @@
+\subsection{Emission rates and cooling}
+\label{sec:emission}
+Above threshold a nucleon emits repeatedly until it falls below the lowest open threshold. The final nucleon energy and the emitted photons depend on the shape of the emission spectra, which I therefore compute. All rates are tree level and collinear, and the lattice enters only through the dispersion relations of Eq.~(\ref{eq:disp}). I write $P = E/E_{\rm th}(N\to N\gamma)$; at fixed $P$ every rate scales as $(a/\lP)^{1/2}$.
+
+\emph{Kinematics.} Consider $N(p)\to X(1-y)+\gamma(y)$, where $X$ is either the nucleon ($W=m$) or a hadronic state of invariant mass $W$, with coefficient $S_N$. Energy conservation fixes the transverse momentum,
+\begin{equation}
+k_\perp^2 = y(1-y)\left[\xi p^4 D(y) + m^2\right] - yW^2,\qquad D(y) = S_\gamma y^3 + S_N\left[(1-y)^3-1\right].
+\label{eq:kperp}
+\end{equation}
+The photon is off the light cone by $Q^2 = \xi S_\gamma (yp)^4$, which is the momentum transfer seen by the nucleon. For the fits that shape the bound (Sec.~\ref{sec:mixed}), elastic emissions occur at $Q^2 = 0.23$--$1.9$\,GeV$^2$ (5--95\%; median 0.70\,GeV$^2$), so nucleon structure matters.
+
+\emph{Rate.} Contracting the nucleon's hadronic tensor, written with the structure functions $F_1$ and $F_2$, with the two transverse photon polarisations, and using the phase space of the dispersion relations, gives
+\begin{equation}
+\frac{d\Gamma}{dy\,dW^2} = \frac{\alpha}{2p}\left[2F_1(W^2,Q^2) + \frac{k_\perp^2}{y^2}\,\frac{F_2(W^2,Q^2)}{M\nu}\right],\qquad 2M\nu = W^2 - m^2 + Q^2 .
+\label{eq:rate}
+\end{equation}
+For elastic emission, $F_{1,2}$ reduce to the Sachs form factors and Eq.~(\ref{eq:rate}) becomes
+\begin{equation}
+\frac{d\Gamma_{\rm el}}{dy} = \frac{\alpha}{2p\,y^2}\left[2k_\perp^2\,\mathcal{D}(Q^2) + y^2 Q^2\,\mathcal{C}(Q^2)\right],\quad
+\mathcal{D} = \frac{4m^2G_E^2 + Q^2G_M^2}{4m^2+Q^2},\quad \mathcal{C} = G_M^2,
+\label{eq:rate_el}
+\end{equation}
+the combinations that appear in the equivalent-photon flux of an elastic nucleon~\cite{Budnev1975,Luszczak2016}. In the $\mathcal{C}$ term I use $(1-y)Q^2 = k_\perp^2 + y^2m^2$; using the photon off-shellness there instead changes the elastic rate by at most 7\%. A point-like Dirac nucleon ($\mathcal{D}=\mathcal{C}=1$) gives $\alpha[(1+(1-y)^2)k_\perp^2 + y^4m^2]/[2py^2(1-y)]$.
+
+\emph{Form factors and structure functions.}
+\begin{itemize}
+\item \emph{Elastic:} $G_E$ and $G_M$ of the proton and neutron from the BBBA05 parametrisation~\cite{BBBA05}.
+\item \emph{Inelastic, $W<3$\,GeV:} $F_1$ and $F_2$ of the free proton and neutron from the Christy--Bosted fits to resonance-region electron scattering~\cite{ChristyBosted2010,BostedChristy2008}, evaluated with the authors' code; my tabulation reproduces the reference values listed in that code to $5\times10^{-4}$. Above $Q^2 = 10$\,GeV$^2$, the end of the fitted range, I scale the values at $Q^2 = 10$\,GeV$^2$ with the $Q^2$ dependence of ALLM97.
+\item \emph{Inelastic, $W>3$\,GeV:} $F_2$ of the proton from ALLM97~\cite{ALLM97}, with $R = \sigma_L/\sigma_T = 0.18$ and $F_2^n = F_2^p\max(0.25,\,1-0.8x)$. The two descriptions are blended linearly between $W = 2.5$ and 3\,GeV.
+\end{itemize}
+The inelastic channel opens at $P = 1.10$, where $W$ can first reach $m+m_\pi$. Because the structure functions fall much more slowly with $Q^2$ than the elastic form factors, the inelastic rate grows quickly above threshold. For a proton, $\Gamma_{\rm inel}/\Gamma_{\rm el}$ is 0.03 at $P = 1.2$, 0.38 at 1.5, 1.3 at 2, 7.5 at 3 and 92 at 4.3; for a neutron the ratios are 1.4--2.1 times larger.
+
+\emph{Hadronic final state.} The state $X$ carries the momentum fraction $1-y$ and decays to a nucleon, carrying a fraction $z$ of it, plus pions. For $W<2$\,GeV I use isotropic two-body decay to $N\pi$, so that $z$ is uniform between $(E^*- p^*)/W$ and $(E^*+ p^*)/W$. For $W\ge2$\,GeV, $z$ is uniform between 0 and its kinematic maximum. The pion energy is given to a single effective pion, which gives the hardest photon spectrum. Its $\pi^0$ share is 2/3 below $W = 1.4$\,GeV (the $\Delta$ isospin ratio) and 1/3 above. Each $\pi^0$ decays to two photons that share its energy uniformly, and the energy of charged pions is counted as lost.
+
+\emph{Other channels.} Pion emission $N\to N\pi$ is computed from the pseudoscalar vertex with $g^2/4\pi = 13.73$~\cite{Pavan1999} and an axial dipole form factor with $M_A = 1.026$\,GeV~\cite{Bernard2002}; it opens at $P = 4.32$. Pair emission $N\to Ne^+e^-$, computed in a factorised virtual-photon approximation, stays below $9\times10^{-5}$ of the elastic photon rate at all energies and is neglected.
+
+\emph{Cascade.} At each step the channel is chosen with probability $\Gamma_c/\sum_c\Gamma_c$, and the emission variables ($y$, and for inelastic emission also $W$ and $z$) are drawn from the normalised spectra. Cooling tables are computed by dynamic programming on a 0.001-dex grid in $P$ up to $P = 31.6$, with 500 stratified samples per grid point and channel. Above $P = 31.6$, fixed-fraction pion steps are used; the fits that shape the bound inject essentially no nucleons there. Proton and neutron tables are mixed with weights $Z/A$ and $1-Z/A$. Energy is conserved to $2\times10^{-7}$ in every table entry. Table~\ref{tab:cool} gives the mean final nucleon energy for several emission models. The cascade replaces the scheme of an earlier version of this analysis, in which each emission took the threshold fraction $y^*$.
+
+\begin{table}[t]
+\centering
+\caption{Mean final nucleon energy $E_f/E_{\rm th}$ after emission, for a proton injected at $P = E_0/E_{\rm th}$. ``Dipole'': point-like Dirac vertex times $G_D^2(Q^2)$, the main model of an intermediate version of this analysis. ``Sachs'': elastic emission with BBBA05 form factors. ``Sachs + inel.'': the main model of this paper, which adds inelastic and pion emission.}
+\label{tab:cool}
+\begin{tabular}{lccccc}
+\toprule
+$P$ & fixed $y^*$ & dipole & point-like & Sachs & Sachs + inel. \\
+\midrule
+1.2 & 0.392 & 0.643 & 0.321 & 0.632 & 0.625 \\
+1.5 & 0.490 & 0.664 & 0.378 & 0.691 & 0.655 \\
+2 & 0.653 & 0.681 & 0.405 & 0.703 & 0.626 \\
+3 & 0.979 & 0.706 & 0.418 & 0.698 & 0.571 \\
+4.3 & 0.458 & 0.701 & 0.421 & 0.690 & 0.577 \\
+10 & 0.348 & 0.629 & 0.421 & 0.655 & 0.571 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Where emission happens.} With the elastic dipole rate alone, at $a = \lP$ a cascade from $P\le4.3$ completes within 40\,m (largest of $10^4$ simulated cascades per energy; medians below 0.5\,m). In the main model the total rate is at least 3.7 (proton) and 1.7 (neutron) times the dipole rate at every $P\le4.3$, so each emission step is correspondingly shorter. Propagation never raises the energy per nucleon, so all emission happens at the source. For the fits that shape the bound, 99.9999\% of the nucleons above threshold are injected below $P = 8.7$. There the energy-loss length is below 5\,km even at $\log_{10}(a/\lP) = -1.5$, a fraction $1.5\times10^{-19}$ of the 1\,Mpc distance to the nearest simulated source, except within $10^{-4}$ of threshold, where it grows as $(P-1)^{-1/2}$.

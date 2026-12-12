@@ -1,0 +1,59 @@
+\subsection{Checks}
+\emph{Grid resolution.} With fixed-fraction emission, the coarse grid alone ($\gamma$ in steps of 0.5, $\log_{10} R$ in steps of 0.1) gave a crossing at $-0.77$, and the refined grid moved it to $-0.44$. All results in this paper use the refined grid. Above the bound, some best fits lie on the grid boundary; for these $\Delta\ge8.6$. The exclusion there therefore assumes $\gamma\ge-1.5$. Reference~\cite{Auger2017combined} scanned the same lower limit ($-1.5\le\gamma\le2.5$), and its Sibyll~2.1 best fit lies at that edge ($\gamma = -1.50$, Table~5 of Ref.~\cite{Auger2017combined}).
+
+\emph{Energy scale of $\Xmax$.} The fit uses the statistical $\Xmax$ errors and treats the energy scale as a nuisance parameter, but not the systematic uncertainty of the $\Xmax$ scale. I added it as a nuisance parameter $s_X$, shifting $\langle\Xmax\rangle$ by $s_X\sigma_{\rm sys}$ with a Gaussian penalty $s_X^2$, profiled over $s_X\in\{-2,-1.5,-1,-0.5,0,0.5,1\}$. Without a lattice term the best value is $s_X = %%XNSHAT%%$, and $D$ falls from 43.4 to %%XND0%%. The profiled crossing is %%XNCROSS%%. The fits with $\Xmax$ shifted by $\pm1\sigma_{\rm sys}$ (Table~\ref{tab:mixed}) bracket this.
+
+\emph{Fit from $10^{19.0}$\,eV.} This variant gives the weakest bound among acceptable fits, $-0.03$ (Table~\ref{tab:mixed}). Its profile stays below $\Delta = 1.2$ up to $\log_{10}(a/\lP) = -0.1$ and has no minimum below the value without a lattice term. It is weak because it drops the spectrum bins below $10^{19}$\,eV, which constrain the lighter, harder components that replace the cooled nucleons. At $\log_{10}(a/\lP) = 0$ it excludes the lattice through both the spectrum ($+2.5$) and $\langle\Xmax\rangle$ ($+4.0$).
+
+\emph{Expected bound and threshold calibration.} I generated pseudo-datasets with the same bins and errors as the real fit:
+\begin{itemize}
+\item spectrum counts drawn from Poisson distributions;
+\item $\langle\Xmax\rangle$ and $\sigma(\Xmax)$ drawn from Gaussians with the statistical errors.
+\end{itemize}
+Each pseudo-dataset was refitted with the same objective and photon penalty at $\log_{10}(a/\lP)$ from $-1.5$ to $+0.5$ in steps of 0.1, and without the lattice term.
+
+\emph{Model set.} The real-data fit uses 2625 combinations of source model and energy scale (875 source models $\times$ 3 energy scales) at each of the 22 grain-size settings (21 lattice values plus no lattice term), $22\times2625 = 57\,750$ in total. For the pseudo-data, each grain size was refitted only over the combinations whose real-data deviance lay within 50 of the real-data minimum at that grain size: %%NCAL%% combinations in total. By construction this set contains the real-data best fit at every grain size, so it reproduces the observed profile and crossing. In an earlier version of the analysis (fixed-fraction emission) I checked this set on 80 pseudo-datasets against refits with all 2625 combinations per grain size; the deviances agreed to $4\times10^{-12}$. A narrower set (real-data deviance within 10) missed the best source model in some pseudo-datasets and is not used.
+
+\emph{Optimiser.} The pseudo-data fits ran on a GPU (NVIDIA RTX 3070 Ti, double precision). All fits were batched, and each fit used damped Newton steps in the five log-normalisations with exact Hessians. The start, bounds and five restarts are the same as in the CPU fitter (L-BFGS-B) used for the real data. For the main emission model, the GPU fit of the real data over all 57\,750 combinations reproduces the CPU profile to %%GPUCPU%%. In the earlier version, 800 pseudo-datasets refitted on both gave crossings that agree to $2\times10^{-4}$.
+
+Two sets of pseudo-data were used (Fig.~\ref{fig:toys}):
+\begin{enumerate}
+\item \emph{No lattice in the data.} %%NTOYLI%% pseudo-datasets drawn from the best fit without the lattice term. The expected crossing has median %%LIMED%%, a 68\% range from %%LI16%% to %%LI84%%, and a 95\% range from %%LI025%% to %%LI975%%. The observed crossing, %%MAIN%%, lies at the %%OBSPCT%% percentile.
+\item \emph{Lattice in the data.} %%NTOYH%% pseudo-datasets each, drawn from the best fits at $\log_{10}(a_0/\lP) = -0.5$, $-0.4$, $-0.3$ and $-0.2$. For each I computed $t = D(a_0) - \min_a D(a)$ and the one-sided statistic $q$, which equals $t$ if the best-fit grain size is at or below $a_0$ and 0 otherwise. Table~\ref{tab:toys} gives how often each reaches 3.84; this should be 5\% if 3.84 is the correct 95\% threshold. Two further sets of %%NALT%% pseudo-datasets at $a_0 = -0.3$ were drawn from other acceptable source models at that grain size (energy scale 1 instead of 1.14; and $\gamma = 0.5$, $\log_{10}R = 18.65$), to test how much the calibration depends on the nuisance parameters of the truth.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Threshold calibration with pseudo-data containing a lattice at $a_0$. Rates are fractions of datasets with $t\ge3.84$ or $q\ge3.84$ (binomial errors); $t_{95}$, $q_{95}$ are 95th percentiles. The observed $\Delta$ is from the real data. Rows marked ``alt.'' use other source models as the truth.}
+\label{tab:toys}
+\begin{tabular}{lccccc}
+\toprule
+$\log_{10}(a_0/\lP)$ & $n$ & $P(t\ge3.84)$ & $t_{95}$ & $P(q\ge3.84)$ & observed $\Delta$ \\
+\midrule
+%%TOYTABLE%%
+\bottomrule
+\end{tabular}
+\end{table}
+
+%%CALTEXT%%
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{paper_fig4_toys.png}
+\caption{Simulated-data checks of the mixed-composition fit (EPOS-LHC, main emission model).
+(a) Crossing of $\Delta = 3.84$ for %%NTOYLI%% pseudo-datasets without a lattice term, with the observed crossing.
+(b) Fraction of pseudo-datasets generated with a lattice at $a_0$ whose $t = D(a_0)-\min_a D(a)$ exceeds a given value. The dotted lines mark $t = 3.84$ and a fraction of 5\%.}
+\label{fig:toys}
+\end{figure}
+
+\emph{Secondary minimum.} The real-data profile has a local minimum at $\log_{10}(a/\lP) = +0.3$ ($\Delta = 8.6$, excluded; Fig.~\ref{fig:mixed}a). In the earlier calibration, secondary minima at $+0.2$ to $+0.3$ also occurred in 3 of 200 pseudo-datasets generated without a lattice term, in one as the overall minimum. The dip is therefore a feature that the fit produces without any lattice in the data, and should not be read as a hint of a signal.
+
+\emph{Sensitivity near $a\approx\lP$.} An earlier noiseless test on the coarse grid alone (66 source models, $s=1$, fixed-fraction emission) recovered the minimum at $\log_{10}(a/\lP) = 0$ from noiseless data generated there, but the fit without the lattice term was only 1.9 worse. With this much freedom in the sources, the data can exclude a lattice of that size when none is present, but could not establish one if it were present.
+
+\emph{Numerical accuracy.} The arrival spectra and $\ln A$ moments used in the fit agree with direct per-event computations:
+\begin{itemize}
+\item to $\le0.16\%$ for spectra without the lattice term;
+\item to $\le1.7\%$ in 0.1-dex bins with the lattice term;
+\item to $\le0.002$ in $\langle\ln A\rangle$ and ${\rm Var}(\ln A)$.
+\end{itemize}
+The cooling tables were checked against an independent Monte Carlo of the cascade: mean final energies agree within the Monte Carlo errors (pulls $+1.3$ and $-0.6$ at $P = 10$ and 30, from 7500 cascades each), and doubling the number of samples per grid point from 500 to 2000 changes them by at most $7\times10^{-4}$. These checks used the dipole elastic model; the same code computes the main model. The $\pi^0$ share, the pion channel and the photon yield have small effects: with the dipole elastic model, switching off pion emission or varying its $\pi^0$ share from 0 to 1 changes the profile by less than $10^{-5}$, and halving the predicted photon flux in the penalty moves the crossing by 0.002 (doubling it by 0.08).

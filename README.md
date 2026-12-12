@@ -366,6 +366,13 @@ time-of-flight and cosmic-ray ones, not decay thresholds. Details: [`07_lorentz_
     false exclusions in 4.5–7.5 % of pseudo-datasets near the bound; calibrated thresholds move the crossing only to
     −0.46 .. −0.43. The secondary dip in the profile at +0.3 also appears in pseudo-data without a lattice. A draft paper
     is in `paper/` (P5-29).
+  - **Revised 12 Dec 2026: emission cascade with inelastic emission** (`07_lorentz_bounds/crpropa/lattice_uhecr_inelastic_results.md`,
+    CHANGES P5-31 .. P5-33). Emission above threshold now follows the computed emission spectra: elastic N → Nγ with the
+    nucleon's Sachs form factors, inelastic N → Xγ from measured structure functions (Christy–Bosted, ALLM97), and pion
+    emission. This replaces the fixed emission fraction. The EPOS-LHC bound becomes **a ≲ 10^−0.37 l_P** (−0.40 .. −0.34
+    with thresholds calibrated on 800 pseudo-datasets per hypothesis and two alternative truths); −0.65 .. −0.03 across
+    variants with acceptable fits; −0.28 with the X_max scale profiled as a nuisance. Pure protons: −2.1 (−3.6 .. −1.9).
+    The numbers in the two bullets above are superseded.
   - **Revised 5 Dec 2026 (evening): headline is now the threshold floor** (`07_lorentz_bounds/crpropa/
     crpropa_followup_report.md` §4, `figures/uhecr_lattice_crpropa_viable.png`). Nucleons observed at E/A must lie below
     the N → Nγ threshold: log10(a/l_P) < 2[19.038 − log10 E + log10 A]. With Auger's 6 events at 10^20.1–10^20.2 eV, at

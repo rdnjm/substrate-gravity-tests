@@ -1,0 +1,38 @@
+\subsection{Results}
+No lattice term lowers the deviance by more than 0.04 in any configuration. Table~\ref{tab:mixed} and Fig.~\ref{fig:mixed} give the profiles. For EPOS-LHC with the emission model of Sec.~\ref{sec:emission}:
+\begin{itemize}
+\item $\Delta(-2\ln L)$ stays below 1 up to $\log_{10}(a/\lP) = -0.8$;
+\item it is %%D05%% at $-0.5$, %%D04%% at $-0.4$ and %%D03%% at $-0.3$;
+\item it is at least %%DMINABOVE%% at all larger values.
+\end{itemize}
+This gives $a\lesssim10^{%%MAIN%%}\,\lP$ (interpolated crossing); on the grid, $\log_{10}(a/\lP) = -0.3$ and every larger value are excluded.
+
+The mechanism is as follows. As $a$ grows, the observed nucleons above the $N\to N\gamma$ threshold must be replaced by lighter, harder source components with lower cutoffs. At $\log_{10}(a/\lP) = -0.3$ the best fit injects helium and nitrogen (fractions 0.67 and 0.31 at 1\,EeV) and no protons. Relative to the fit without a lattice term, the spectrum deviance rises by 7.0 and the $\langle\Xmax\rangle$ deviance by 3.1, while the $\sigma(\Xmax)$ deviance falls by 3.5: without a proton component the predicted $\sigma(\Xmax)$ is smaller below $10^{19.1}$\,eV, closer to the data (Fig.~\ref{fig:mixed}d). The exclusion therefore comes from the spectrum and $\langle\Xmax\rangle$.
+
+\begin{table}[t]
+\centering
+\caption{Mixed-composition fit with the main emission model. $D_{\rm LI}$: deviance without the lattice term; $p$: $\chi^2$ probability for the stated degrees of freedom; crossing: $\log_{10}(a/\lP)$ at which $\Delta(-2\ln L) = 3.84$. The last column gives the crossing with fixed-fraction emission (earlier version of this analysis). Bounds from configurations with $p<0.001$ are conditional on a model that does not describe the data.}
+\label{tab:mixed}
+\begin{tabular}{lcccc}
+\toprule
+configuration & $D_{\rm LI}$ / ndf & $p$ & crossing & fixed $y^*$ \\
+\midrule
+%%MIXEDTABLE%%
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Dependence on the emission model.} Table~\ref{tab:emission} lists the EPOS-LHC bound for the emission models of Table~\ref{tab:cool} and for variations of the inelastic channel. The models differ in the final nucleon energies and in the photons they produce, and the bound responds to both. Within the physically motivated models (Sachs elastic, with or without the inelastic channel and its variations) the bound lies between $%%EMLO%%$ and $%%EMHI%%$. A point-like nucleon would strengthen it to $-0.50$, but at the momentum transfers of Sec.~\ref{sec:emission} the nucleon is not point-like. The crossing moves in steps because, for every cascade model except the point-like one, $\Delta(-2\ln L)$ rises steeply between the grid points $-0.4$ and $-0.2$, and small changes in the cooled spectra move the interpolated crossing within that interval.
+
+\begin{table}[t]
+\centering
+\caption{EPOS-LHC bound for different emission models. ``Cooled to threshold'' moves each nucleon to $E_{\rm th}$ and gives the rest to one photon.}
+\label{tab:emission}
+\begin{tabular}{lc}
+\toprule
+emission model & crossing \\
+\midrule
+%%EMTABLE%%
+\bottomrule
+\end{tabular}
+\end{table}

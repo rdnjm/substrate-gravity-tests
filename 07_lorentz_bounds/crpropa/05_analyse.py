@@ -36,6 +36,11 @@ def main():
     ap.add_argument("--models", default=None, help="comma list of source models to evaluate (default: all)")
     ap.add_argument("--escale", default=None, help="comma list of energy-scale factors (default: kit_config.ESCALE)")
     ap.add_argument("--no-report", action="store_true", help="skip summary.md and figures")
+    ap.add_argument("--cool", default="ystar", choices=["ystar", "ystar_dp", "rate", "full", "full3"],
+                    help="nucleon cooling: fixed fraction y* (liv_injection, default), photon cascade (vc_cool), or competing "
+                         "photon + pion cascade (vc_cool2); cascade modes use the 'all' channel set only")
+    ap.add_argument("--kernel", default="nominal", choices=["nominal", "pointlike", "dipole4"])
+    ap.add_argument("--pion", default="on", choices=["on", "off"])
     a = ap.parse_args()
     if a.sources_json:
         C.SOURCES.update(json.load(open(a.sources_json)))
@@ -196,7 +201,7 @@ def main():
                     Emax = P[next(k for k in P if k[0] == sp)]["meta"]["Emax_eV"]
                     for mo in models:
                         m_ev = C.SOURCES[mo]["m"]
-                        qN, hp, thr = AN.liv_injection(cts[v], la, A, Z, mo, Emax)
+                        qN, hp, thr = injection(v, la, A, Z, mo, Emax)
                         ic = cut_index(A, thr)
                         # p-run matrices hold sum f per bin; weight per event = qN(E0) f  -> use density qN
                         Ec = A * thr
@@ -210,6 +215,29 @@ def main():
         return LIh, LIg
 
     cts = {v: AN.CoolTable(C.CHANNEL_VARIANTS[v]) for v in variants}
+    INJ = None
+    if a.cool != "ystar":                             # cascade cooling (10 Dec 2026): same normalisation as liv_injection
+        import importlib.util
+        _sp = importlib.util.spec_from_file_location("exp17", os.path.join(os.path.dirname(os.path.abspath(__file__)), "17_export_from_matrices.py"))
+        E17 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(E17)
+        if a.cool == "full3":                       # Sachs elastic + inelastic + pion (vc_cool3), p/n tables mixed by Z/A
+            import vc_cool3
+            vc_cool3.INEL, vc_cool3.PION = "on", a.pion; E17.VC = vc_cool3
+        elif a.cool == "full":
+            import vc_cool2
+            vc_cool2.KERNEL, vc_cool2.PION = a.kernel, a.pion; E17.VC = vc_cool2
+        elif a.kernel != "nominal":
+            _g = E17.VC.VR.GD2; E17.VC.VR.GD2 = (lambda t: 1.0) if a.kernel == "pointlike" else (lambda t, _g=_g: _g(t) ** 2)
+        INJ = E17.RateInjector("ystar_dp" if a.cool == "ystar_dp" else "rate", full3=(a.cool == "full3"))
+        print(f"[analyse] cooling = {a.cool}/{a.kernel}/pion={a.pion}", flush=True)
+
+    def injection(v, la, A, Z, mo, Emax):
+        if INJ is None:
+            return AN.liv_injection(cts[v], la, A, Z, mo, Emax)
+        if v != "all":
+            raise ValueError("cascade cooling is defined for the 'all' channel set only")
+        hq, hp = INJ.inject(la, A, Z, [mo], Emax)
+        return hq[0], hp[0], INJ.thr0 * 10 ** (-0.5 * la)
     rows, rows_li, LI, DUMP = [], [], {}, {}
     LIref = {}
 

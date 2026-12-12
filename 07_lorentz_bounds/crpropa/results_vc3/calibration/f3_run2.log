@@ -1,0 +1,82 @@
+[gpu] torch 2.14.1+cu126, device cuda (NVIDIA GeForce RTX 3070 Ti)
+[truth-alt] k=-0.3: row 41133, escale 1.0, model bx+0.60_18.700, D_real 50.142
+  [-0.3] toys 0-2 done, 27 s
+  [-0.3] toys 57-59 done, 699 s
+  [-0.3] toys 117-119 done, 1351 s
+  [-0.3] toys 177-179 done, 2065 s
+  [-0.3] toys 237-239 done, 2754 s
+  [-0.3] toys 297-299 done, 3380 s
+  non-finite Hessians replaced: 0
+[run] f3_alt1: 300 toys, 6623 combinations, 3381 s
+[gpu] torch 2.14.1+cu126, device cuda (NVIDIA GeForce RTX 3070 Ti)
+[truth-alt] k=-0.3: row 41107, escale 1.0, model bx+0.50_18.650, D_real 51.629
+  [-0.3] toys 0-2 done, 34 s
+  [-0.3] toys 57-59 done, 702 s
+  [-0.3] toys 117-119 done, 1410 s
+  [-0.3] toys 177-179 done, 2107 s
+  [-0.3] toys 237-239 done, 2777 s
+  [-0.3] toys 297-299 done, 3471 s
+  non-finite Hessians replaced: 0
+[run] f3_alt2: 300 toys, 6623 combinations, 3472 s
+[gpu] torch 2.14.1+cu126, device cuda (NVIDIA GeForce RTX 3070 Ti)
+  [li] toys 0-2 done, 28 s
+  [li] toys 57-59 done, 533 s
+  [li] toys 117-119 done, 1064 s
+  [li] toys 177-179 done, 1596 s
+  [-0.5] toys 36-38 done, 2106 s
+  [-0.5] toys 96-98 done, 2632 s
+  [-0.5] toys 156-158 done, 3178 s
+  [-0.4] toys 15-17 done, 3710 s
+  [-0.4] toys 75-77 done, 4250 s
+  [-0.4] toys 135-137 done, 4790 s
+  [-0.4] toys 195-197 done, 5248 s
+  [-0.3] toys 54-56 done, 5653 s
+  [-0.3] toys 114-116 done, 6056 s
+  [-0.3] toys 174-176 done, 6477 s
+  [-0.2] toys 33-35 done, 6884 s
+  [-0.2] toys 93-95 done, 7298 s
+  [-0.2] toys 153-155 done, 7710 s
+  non-finite Hessians replaced: 0
+[run] f3_t200: 200 toys, 6623 combinations, 8015 s
+[gpu] torch 2.14.1+cu126, device cuda (NVIDIA GeForce RTX 3070 Ti)
+  [li] toys 0-2 done, 23 s
+  [li] toys 57-59 done, 422 s
+  [li] toys 117-119 done, 837 s
+  [li] toys 177-179 done, 1266 s
+  [-0.5] toys 36-38 done, 1682 s
+  [-0.5] toys 96-98 done, 2102 s
+  [-0.5] toys 156-158 done, 2523 s
+  [-0.4] toys 15-17 done, 2932 s
+  [-0.4] toys 75-77 done, 3356 s
+  [-0.4] toys 135-137 done, 3767 s
+  [-0.4] toys 195-197 done, 4184 s
+  [-0.3] toys 54-56 done, 4583 s
+  [-0.3] toys 114-116 done, 4998 s
+  [-0.3] toys 174-176 done, 5407 s
+  [-0.2] toys 33-35 done, 5808 s
+  [-0.2] toys 93-95 done, 6229 s
+  [-0.2] toys 153-155 done, 6639 s
+  non-finite Hessians replaced: 0
+[run] f3_t400: 200 toys, 6623 combinations, 6943 s
+[gpu] torch 2.14.1+cu126, device cuda (NVIDIA GeForce RTX 3070 Ti)
+  [li] toys 0-2 done, 23 s
+  [li] toys 57-59 done, 427 s
+  [li] toys 117-119 done, 854 s
+  [li] toys 177-179 done, 1271 s
+  [-0.5] toys 36-38 done, 1684 s
+  [-0.5] toys 96-98 done, 2099 s
+  [-0.5] toys 156-158 done, 2512 s
+  [-0.4] toys 15-17 done, 2916 s
+  [-0.4] toys 75-77 done, 3337 s
+  [-0.4] toys 135-137 done, 3759 s
+  [-0.4] toys 195-197 done, 4175 s
+  [-0.3] toys 54-56 done, 4578 s
+  [-0.3] toys 114-116 done, 4998 s
+  [-0.3] toys 174-176 done, 5410 s
+  [-0.2] toys 33-35 done, 5822 s
+  [-0.2] toys 93-95 done, 6241 s
+  [-0.2] toys 153-155 done, 6658 s
+  non-finite Hessians replaced: 0
+[run] f3_t600: 200 toys, 6623 combinations, 6966 s
+[gpu] torch 2.14.1+cu126, device cuda (NVIDIA GeForce RTX 3070 Ti)
+  [li] toys 0-2 done, 27 s
