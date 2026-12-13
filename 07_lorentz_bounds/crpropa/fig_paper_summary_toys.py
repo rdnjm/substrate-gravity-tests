@@ -36,10 +36,15 @@ def fig1(N, out):
             ax.plot([N["acc_lo"], N["acc_hi"]], [yi, yi], color=MAIN_C, lw=3, solid_capstyle="butt")
             ax.plot([N["em_lo"], N["em_hi"]], [yi + 0.18, yi + 0.18], color=MAIN_C, lw=1.2, alpha=0.7)
             ax.plot(N["main"], yi, "o", color=MAIN_C, ms=7, zorder=5)
-            ax.plot(N["fixed_ystar"], yi - 0.22, "o", mfc="none", mec=GREY, ms=5, ls="none")
+            if "main_sl" in N:    # review round 3: straight-line limit of the lattice orientation (holds for any deflection)
+                ax.plot(N["main_sl"], yi, "D", color=MAIN_C, mfc="white", mew=1.4, ms=6.5, zorder=6)
+                ax.annotate("", xy=(N["main_sl"], yi - 0.3), xytext=(N["main"], yi - 0.3),
+                            arrowprops=dict(arrowstyle="-|>", color=MAIN_C, lw=0.8, shrinkA=0, shrinkB=0))
+                ax.text(N["main_sl"] + 0.05, yi - 0.36, "orientation: scrambled → straight-line", fontsize=6, va="center", color=MAIN_C)
+            ax.plot(N["fixed_ystar"], yi - 0.16, "o", mfc="none", mec=GREY, ms=5, ls="none")
             ax.text(N["acc_hi"] + 0.08, yi - 0.02, "variants with acceptable fits", fontsize=6, va="center", color=MAIN_C)
             ax.text(N["em_hi"] + 0.08, yi + 0.2, "emission models", fontsize=6, va="center", color=MAIN_C, alpha=0.9)
-            ax.text(N["fixed_ystar"] - 0.08, yi - 0.24, "fixed $y^*$ (earlier)", fontsize=6, va="center", ha="right", color=GREY)
+            ax.text(N["fixed_ystar"] - 0.08, yi - 0.16, "fixed $y^*$ (earlier)", fontsize=6, va="center", ha="right", color=GREY)
         elif kind == "pp":
             ax.plot([N["pp_lo"], N["pp_hi"]], [yi, yi], color=PP_C, lw=3, solid_capstyle="butt")
             ax.plot(N["pp_best"], yi, "o", color=PP_C, ms=7, zorder=5)

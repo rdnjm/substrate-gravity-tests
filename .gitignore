@@ -20,5 +20,7 @@ __pycache__/
 07_lorentz_bounds/crpropa/results_followup_cascade/scan_cut_asym.csv.gz
 07_lorentz_bounds/crpropa/results_vc/vc_tables.npz
 07_lorentz_bounds/crpropa/results_vc3/calibration/f3_gpu_bench_real.csv.gz
+# review round 3: per-combination GPU refit tables (2-3 MB each; in the release zip)
+07_lorentz_bounds/crpropa/results_aniso/gpu/
 # built paper PDF (generate from paper/lattice_uhecr_draft.tex)
 paper/*.pdf

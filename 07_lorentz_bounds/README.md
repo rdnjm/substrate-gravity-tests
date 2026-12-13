@@ -87,3 +87,5 @@ runs the same fits batched on a GPU (PyTorch, float64; `bench-real` and `bench-t
 `13_toys_analyse.py` computes expected crossings and the threshold calibration. Results and instructions in
 `crpropa/results_toys/README.md`. The 109 MB complete-set table used for the convergence check is not included
 (rebuild with `12_toys.py prep --dmax 1e9`).
+
+**13 Dec 2026 (review round 3):** lattice orientation and preferred frame (`crpropa/review3_response.md`, `crpropa/results_aniso/`). With a direction-dependent dispersion the EPOS-LHC mixed-fit bound is log10(a/l_P) < -0.26 in the straight-line limit (any deflection) and < -0.37 for fully scrambled directions.

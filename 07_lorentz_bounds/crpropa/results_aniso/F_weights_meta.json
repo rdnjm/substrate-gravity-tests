@@ -1,0 +1,23 @@
+{
+ "orientation_quaternions_xyzw": {
+  "th60_min": [
+   0.758997,
+   -0.466855,
+   0.440841,
+   0.107838
+  ],
+  "th60_med": [
+   0.518194,
+   -0.243175,
+   -0.494408,
+   0.654141
+  ],
+  "th60_max": [
+   -0.419623,
+   0.552041,
+   0.404412,
+   -0.596338
+  ]
+ },
+ "note": "s=0.5*log10(F), F=sum n_i^4; weights normalised; th60 = Auger exposure (Sommers 2001), lat -35.2 deg, theta_max 60 deg; 3000 random orientations, 2e5 sky points"
+}

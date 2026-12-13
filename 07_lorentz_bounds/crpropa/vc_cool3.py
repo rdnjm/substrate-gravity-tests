@@ -12,7 +12,7 @@ Hadronic final state X (mass W, light-cone fraction 1 - y of the parent), leadin
   (Delta isospin), 1/3 above; pi0 -> 2 gamma with a uniform energy split; charged-pion energy is counted as lost.
 Same table layout as vc_cool2.build (T, S, Ef, Eg, El, B) plus B_inel.
 Module settings: NUC in {"p", "n"}, INEL in {"on", "off"}, PION in {"on", "off"}, M_DEFAULT,
-ZMODEL in {"nominal", "hard", "soft"}, INEL_SCALE (multiplies Gamma_inel).
+ZMODEL in {"nominal", "hard", "soft", "min"}, INEL_SCALE (multiplies Gamma_inel), PI0, NPI.
 """
 import numpy as np
 from scipy.stats import qmc
@@ -27,7 +27,10 @@ VR = VC.VR
 LTH, DU, DF, UF0 = VC.LTH, VC.DU, VC.DF, VC.UF0
 UMAX, UG, UG1, FB, PB, P_PI = V2.UMAX, V2.UG, V2.UG1, V2.FB, V2.PB, V2.P_PI
 NUC, INEL, PION, M_DEFAULT = "p", "on", "on", 500
-ZMODEL, INEL_SCALE = "nominal", 1.0     # brackets: ZMODEL "hard" (z = z_max), "soft" (z uniform in [0, z_max] at all W)
+ZMODEL, INEL_SCALE = "nominal", 1.0     # brackets: ZMODEL "hard" (z = z_max), "soft" (z uniform in [0, z_max] at all W),
+                                        # "min" (z = two-body minimum below W = 2 GeV, z = 0 above: maximum energy to pions)
+PI0 = None        # review 3 (13 Dec 2026): if set, pi0 share of the pion energy in both the inel and the pion channel
+NPI = 1           # review 3: pion energy of the inelastic final state split equally among NPI pions (1 = hardest photons)
 NY, NV = 400, 200
 MN, MPI = 0.938272, 0.13957
 landing = V2.landing
@@ -64,6 +67,8 @@ def inel_samples(P, M, nuc):
     zlo, zhi = _two_body(W)
     if ZMODEL == "hard":
         z = zhi
+    elif ZMODEL == "min":
+        z = np.where(W < 2.0, zlo, 0.0)
     else:
         zlo = np.where((W < 2.0) & (ZMODEL == "nominal"), zlo, 0.0)
         z = zlo + u[:, 2] * (zhi - zlo)
@@ -100,6 +105,7 @@ def build(mode="rate", M=None):
     ys = VR.YSTAR; T[0, fb(np.array([np.log10(1 - ys)]))[0]] = 1.0; Ef[0] = 1 - ys; Eg[0] = ys
     S[0, pb(np.array([np.log10(ys)]))[0]] = 1.0
     gu, gw = L._GL_U, L._GL_W
+    fpi = 1 / 3 if PI0 is None else float(PI0)
     for i in range(1, nU):
         P = 10 ** UG[i]; ch = channels(P, M); Gt = sum(c[1] for c in ch)
         for name, G, smp in ch:
@@ -107,15 +113,15 @@ def build(mode="rate", M=None):
             if name == "pion":
                 y = smp; B[i] = G / Gt; Epi = y * P
                 for u, ww in zip(gu, gw):
-                    np.add.at(S[i], pb(np.log10(u * Epi)), w * ww / 3); np.add.at(S[i], pb(np.log10((1 - u) * Epi)), w * ww / 3)
-                Eg[i] += w * np.sum(Epi) / 3; El[i] += w * np.sum(Epi) * 2 / 3
+                    np.add.at(S[i], pb(np.log10(u * Epi)), w * ww * fpi); np.add.at(S[i], pb(np.log10((1 - u) * Epi)), w * ww * fpi)
+                Eg[i] += w * np.sum(Epi) * fpi; El[i] += w * np.sum(Epi) * (1 - fpi)
                 lp2 = np.log10(P * (1 - y))
             elif name == "inel":
                 y, W, z = smp; BI[i] = G / Gt
                 np.add.at(S[i], pb(np.log10(y * P)), w); Eg[i] += w * np.sum(y * P)
-                Epi = (1 - y) * (1 - z) * P; f0 = np.where(W < 1.4, 2 / 3, 1 / 3); ok = Epi > 0
+                Epi = (1 - y) * (1 - z) * P; f0 = np.where(W < 1.4, 2 / 3, 1 / 3) if PI0 is None else np.full(W.shape, float(PI0)); ok = Epi > 0
                 for u, ww in zip(gu, gw):
-                    np.add.at(S[i], pb(np.log10(u * Epi[ok])), w * ww * f0[ok]); np.add.at(S[i], pb(np.log10((1 - u) * Epi[ok])), w * ww * f0[ok])
+                    np.add.at(S[i], pb(np.log10(u * Epi[ok] / NPI)), w * ww * f0[ok] * NPI); np.add.at(S[i], pb(np.log10((1 - u) * Epi[ok] / NPI)), w * ww * f0[ok] * NPI)
                 Eg[i] += w * np.sum(Epi * f0); El[i] += w * np.sum(Epi * (1 - f0))
                 lp2 = np.log10(np.maximum(P * (1 - y) * z, 1e-300))
             else:
@@ -130,4 +136,4 @@ def build(mode="rate", M=None):
                 cw = cw[:i + 1]; assert cw[i] == 0.0, (i, P, name)
                 T[i] += cw @ T[:i + 1]; S[i] += cw @ S[:i + 1]
                 Ef[i] += cw @ Ef[:i + 1]; Eg[i] += cw @ Eg[:i + 1]; El[i] += cw @ El[:i + 1]
-    return dict(T=T, S=S, Ef=Ef, Eg=Eg, El=El, B=B, BI=BI, mode=f"full3/{NUC}/inel={INEL}/pion={PION}/z={ZMODEL}/scale={INEL_SCALE:g}", M=M)
+    return dict(T=T, S=S, Ef=Ef, Eg=Eg, El=El, B=B, BI=BI, mode=f"full3/{NUC}/inel={INEL}/pion={PION}/z={ZMODEL}/scale={INEL_SCALE:g}" + ("" if PI0 is None else f"/pi0={PI0:g}") + ("" if NPI == 1 else f"/npi={NPI}"), M=M)

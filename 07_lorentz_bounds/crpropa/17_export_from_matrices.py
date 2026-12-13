@@ -88,7 +88,9 @@ def main():
                     help="emission form factor for --cool rate: dipole G_D^2 (nominal), none (pointlike), G_D^4 (dipole4)")
     ap.add_argument("--pion", default="on", choices=["on", "off"], help="--cool full: competing pion emission (vc_cool2)")
     ap.add_argument("--inel", default="on", choices=["on", "off"], help="--cool full3: inelastic N -> X gamma (vc_inel)")
-    ap.add_argument("--inel-z", default="nominal", choices=["nominal", "hard", "soft"], help="--cool full3: leading-nucleon fraction model")
+    ap.add_argument("--inel-z", default="nominal", choices=["nominal", "hard", "soft", "min"], help="--cool full3: leading-nucleon fraction model")
+    ap.add_argument("--pi0-all", type=float, default=None, help="--cool full3: pi0 share in both the inelastic and the pion channel")
+    ap.add_argument("--npi", type=int, default=1, help="--cool full3: number of pions sharing the inelastic pion energy")
     ap.add_argument("--inel-scale", type=float, default=1.0, help="--cool full3: multiplier on the inelastic rate")
     ap.add_argument("--pi0-share", type=float, default=None, help="share of pion energy to pi0 -> 2 gamma (default liv_physics 1/3)")
     global VC
@@ -108,6 +110,7 @@ def main():
         if a.cool == "full3":                         # Sachs elastic + inelastic N -> X gamma + pion (vc_cool3.py)
             import vc_cool3 as VC
             VC.INEL, VC.PION, VC.ZMODEL, VC.INEL_SCALE = a.inel, a.pion, a.inel_z, a.inel_scale
+            VC.PI0, VC.NPI = a.pi0_all, a.npi
         elif a.cool == "full":                        # competing gamma + pion channels (vc_cool2.py)
             import vc_cool2 as VC
             VC.KERNEL, VC.PION = ("nominal" if a.kernel == "sachs" else a.kernel), a.pion   # sachs: photon channel only
@@ -143,7 +146,7 @@ def main():
         print(f"[export-{a.cool}] log_a={'LI' if li else f'{la:+.1f}'}  {time.time() - t0:.0f} s", flush=True)
     np.savez_compressed(a.out, H=H, H1=H1, H2=H2, G=G, log_a=np.array(las), species=np.array(species), models=np.array(names),
                         gamma=ref["gamma"], logR=ref["logR"], edges=AN.EDGES[i0:i1 + 1], ph_thr_EeV=M["ph_thr_EeV"],
-                        ph_escale=M["ph_escale"], em=str(M["em"]), variant=f"all/{a.cool}" + ("" if a.kernel == "nominal" else f"/{a.kernel}") + (f"/pion={a.pion}" if a.cool in ("full", "full3") else "") + (f"/inel={a.inel}/z={a.inel_z}/scale={a.inel_scale:g}" if a.cool == "full3" else "") + ("" if a.pi0_share is None else f"/pi0={a.pi0_share:g}"))
+                        ph_escale=M["ph_escale"], em=str(M["em"]), variant=f"all/{a.cool}" + ("" if a.kernel == "nominal" else f"/{a.kernel}") + (f"/pion={a.pion}" if a.cool in ("full", "full3") else "") + (f"/inel={a.inel}/z={a.inel_z}/scale={a.inel_scale:g}" + ("" if a.pi0_all is None else f"/pi0all={a.pi0_all:g}") + ("" if a.npi == 1 else f"/npi={a.npi}") if a.cool == "full3" else "") + ("" if a.pi0_share is None else f"/pi0={a.pi0_share:g}"))
     print("wrote", a.out, f"{time.time() - t0:.0f} s")
 
 

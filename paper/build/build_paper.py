@@ -27,6 +27,17 @@ rep_between("\\begin{abstract}", "\\end{abstract}", "\\begin{abstract}\n" + rd("
 rep("\\item I include all vacuum-emission channels that the universal coefficient opens. These include the photon-producing ones, which open first.",
     "\\item I include all vacuum-emission channels that the universal coefficient opens. These include the photon-producing ones, which open first, and inelastic photon emission, $N\\to X\\gamma$, which dominates above twice the threshold energy. I compute their emission spectra and follow the resulting emission cascade.")
 
+rep("\\item I separate results by the assumptions they need, from a model-independent threshold floor to a full mixed-composition fit.",
+    "\\item I treat the direction dependence of the cubic-lattice dispersion and the choice of preferred frame explicitly (Sec.~\\ref{sec:orient}).\n\\item I separate results by the assumptions they need, from a model-independent threshold floor to a full mixed-composition fit.")
+rep("I make three changes:", "I make four changes:")
+
+# ---------------- dispersion: assumptions, orientation and preferred frame (review round 3)
+rep("I return to this in Sec.~\\ref{sec:pair}.\n", "I return to this in Secs.~\\ref{sec:orient} and~\\ref{sec:pair}.\n\n" + rd("sec_orientation.tex").strip() + "\n\n")
+
+# ---------------- pair production: cross section is a prescription (review round 3)
+rep("For the cross section I take the Breit--Wheeler form evaluated at $s-\\Delta$, as in Ref.~\\cite{GalaverniSigl2008}, with $\\Delta$ the exact shift. The resulting transparency allows source photons to arrive from cosmological distances.",
+    rd("sec_pair_xsec.tex").strip())
+
 # ---------------- thresholds subsection: last paragraph -> pointer, then new emission subsection before pair production
 rep_between("Above threshold, emission is fast on astrophysical scales~\\cite{GM2004}.", "\\subsection{Photon pair production}",
             "Nuclei are treated in the superposition picture: each nucleon carries $E/A$, so a nucleus emits above $A$ times the nucleon threshold. Coherent emission by the nucleus as a whole is not modelled. I keep the emitted photons, the $\\pi^0$ decay photons and the photons emitted by electrons for the photon analysis.\n\n"

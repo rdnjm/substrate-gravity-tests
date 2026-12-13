@@ -366,6 +366,7 @@ time-of-flight and cosmic-ray ones, not decay thresholds. Details: [`07_lorentz_
     false exclusions in 4.5–7.5 % of pseudo-datasets near the bound; calibrated thresholds move the crossing only to
     −0.46 .. −0.43. The secondary dip in the profile at +0.3 also appears in pseudo-data without a lattice. A draft paper
     is in `paper/` (P5-29).
+  - **Revised 13 Dec 2026: lattice orientation, preferred frame, final-state and photon checks** (`07_lorentz_bounds/crpropa/review3_response.md`). The cubic-lattice dispersion depends on direction; in the straight-line limit, which holds for any magnetic deflection, the EPOS-LHC bound is log10(a/l_P) < -0.26 (-0.37 for fully scrambled directions). The photon-limit term moves the bound by 0.08-0.16 dex; the hadronic final state does not move it.
   - **Revised 12 Dec 2026: emission cascade with inelastic emission** (`07_lorentz_bounds/crpropa/lattice_uhecr_inelastic_results.md`,
     CHANGES P5-31 .. P5-33). Emission above threshold now follows the computed emission spectra: elastic N → Nγ with the
     nucleon's Sachs form factors, inelastic N → Xγ from measured structure functions (Christy–Bosted, ALLM97), and pion
